@@ -95,7 +95,7 @@ const T = {
           <div class:list={['news-grid mt-8', latest.length === 1 && 'is-single', latest.length === 2 && 'is-pair']}>
             {latest.map((a, i) => (
               <div class={`reveal reveal-delay-${i + 1}`}>
-                <ArticleCard article={a} featured={i === 0 && latest.length !== 2} />
+                <ArticleCard article={a} featured={i === 0 && latest.length === 1} />
               </div>
             ))}
           </div>
