@@ -326,12 +326,8 @@
       "n": 10,
       "short": "Accompagnement orientation",
       "options": [
-        "Non, aucun",
-        "Oui, à l’école (préfet, enseignant, conseiller)",
-        "Oui, par une agence ou un consultant d’études",
-        "Oui, par ma famille ou des proches",
-        "Oui, par un salon ou une séance d’information",
-        "Oui, par mes propres recherches sur internet"
+        "Oui",
+        "Non"
       ],
       "label": "Avant de partir, as-tu reçu un accompagnement à l’orientation ?"
     },
