@@ -7,12 +7,16 @@ const open = ENQUETE_OUVERTE;
 const nQ = ENQUETE.questions.length;
 ---
 <BaseLayout title="Enquête : De Kinshasa aux études à l’étranger" description="Questionnaire anonyme de 12 à 15 minutes pour les jeunes qui ont terminé leurs humanités à Kinshasa puis étudient ou ont étudié hors de RDC." current="campagnes" noindex={true}>
-  <section class="bg-secondary py-12 text-white">
-    <div class="container-r">
-      <span class="eyebrow" style="color:var(--color-accent)">Questionnaire d’enquête · HATUA Research &amp; Impact</span>
-      <h1 class="mt-2 max-w-3xl text-4xl font-bold" style="color:#fff">De Kinshasa aux études à l’étranger</h1>
-      <p class="mt-3 max-w-2xl text-lg" style="color:#f3e9df">Enquête auprès de 300 jeunes qui ont terminé leurs humanités à Kinshasa et qui étudient ou ont étudié hors de RDC.</p>
-      <p class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-bold" style="color:var(--color-accent)"><span>{nQ} questions</span><span>12 à 15 minutes</span><span>Anonyme</span><span>Pensé pour le téléphone</span></p>
+  <section class="relative overflow-hidden bg-secondary text-white">
+    <div class="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/5" aria-hidden="true"></div>
+    <div class="container-r relative py-12 md:py-20">
+      <span class="eyebrow" style="color:var(--color-accent)">Enquête HATUA Research &amp; Impact</span>
+      <h1 class="mt-3 max-w-3xl text-4xl font-bold leading-[1.1] sm:text-5xl" style="color:#fff">De Kinshasa aux études à l’étranger</h1>
+      <p class="mt-5 max-w-2xl text-xl leading-relaxed" style="color:#f3e9df">Tu as fait tes humanités à Kinshasa et tu étudies, ou as étudié, hors de RDC ? <strong style="color:#fff">Raconte-nous ce que tu as vécu.</strong></p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a href="#questionnaire" class="btn btn-light cta-xl">Commencer le questionnaire <span aria-hidden="true">↓</span></a>
+        <p class="text-sm font-bold" style="color:var(--color-accent)">{nQ} questions · 12 à 15 minutes<br />100 % anonyme · sur téléphone</p>
+      </div>
     </div>
   </section>
 
@@ -21,10 +25,11 @@ const nQ = ENQUETE.questions.length;
       <p id="closed-note" class="mb-8 rounded-2xl border border-dashed border-line bg-white p-5 text-center font-semibold text-muted">L’ouverture de l’enquête est imminente. Revenez très bientôt : le questionnaire sera disponible à cette adresse.</p>
     )}
 
-    <div class="grid gap-4 sm:grid-cols-2">
-      <div class="rounded-2xl bg-sand p-5"><h2 class="font-display text-base font-bold">Pourquoi cette enquête ?</h2><p class="mt-2 text-sm leading-relaxed">Tu es la personne la mieux placée pour dire ce que l’école de Kinshasa t’a donné, ce qui t’a manqué et ce que tu as vécu à l’arrivée. Tes réponses aideront les élèves qui partiront après toi.</p></div>
-      <div class="card p-5"><h2 class="font-display text-base font-bold">Tes données</h2><p class="mt-2 text-sm leading-relaxed">Les réponses sont anonymes. Tu peux arrêter ou retirer tes réponses à tout moment. Elles ne servent qu’à cette étude.</p></div>
-    </div>
+    <ol class="grid gap-4 sm:grid-cols-3" aria-label="En bref">
+      <li class="card p-5"><span class="grid h-10 w-10 place-items-center rounded-xl bg-secondary-50 font-display font-bold text-secondary">1</span><h2 class="mt-3 font-display text-base font-bold">Pourquoi ?</h2><p class="mt-1 text-sm leading-relaxed text-muted">Personne ne sait mieux que toi ce que l’école de Kinshasa t’a donné, et ce qui t’a manqué à l’arrivée.</p></li>
+      <li class="card p-5"><span class="grid h-10 w-10 place-items-center rounded-xl bg-secondary-50 font-display font-bold text-secondary">2</span><h2 class="mt-3 font-display text-base font-bold">Tes données</h2><p class="mt-1 text-sm leading-relaxed text-muted">Anonyme : ni nom, ni adresse, ni école. Tu peux t’arrêter à tout moment avant d’envoyer.</p></li>
+      <li class="card p-5"><span class="grid h-10 w-10 place-items-center rounded-xl bg-secondary-50 font-display font-bold text-secondary">3</span><h2 class="mt-3 font-display text-base font-bold">Ce que ça change</h2><p class="mt-1 text-sm leading-relaxed text-muted">Tes réponses nourriront un article chiffré pour aider les élèves, les familles et les écoles.</p></li>
+    </ol>
 
     <details class="card mt-4 p-5 text-sm leading-relaxed">
       <summary class="cursor-pointer font-display font-bold text-primary">Information complète avant de participer</summary>
@@ -40,8 +45,9 @@ const nQ = ENQUETE.questions.length;
       </div>
     </details>
 
-    <form id="enquete" class="mt-6" novalidate autocomplete="off" data-open={open ? '1' : '0'}>
-      <label class="flex items-start gap-3 rounded-2xl border-2 border-primary bg-white p-4 font-semibold text-primary">
+    <form id="enquete" class="mt-6 scroll-mt-20" novalidate autocomplete="off" data-open={open ? '1' : '0'}>
+      <h2 id="questionnaire" class="scroll-mt-20 font-display text-2xl font-bold">Le questionnaire</h2>
+      <label class="mt-3 flex items-start gap-3 rounded-2xl border-2 border-primary bg-white p-4 font-semibold text-primary">
         <input type="checkbox" id="consent" name="consent" class="mt-1 h-5 w-5 shrink-0 accent-[#2e4b3c]" />
         <span>J’ai lu ces informations et j’accepte de participer à l’enquête.</span>
       </label>

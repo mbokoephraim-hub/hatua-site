@@ -22,6 +22,7 @@ const recherches = defineCollection({
     period: z.string().optional(), // ex. « Décembre 2026 – juin 2027 »
     place: z.string().optional(), // lieu ou périmètre
     population: z.string().optional(), // qui est concerné (effectif, niveau…)
+    highlights: z.array(z.string()).default([]), // 3 à 4 pastilles d'accroche (ex. « 12 à 15 minutes »)
     tags: z.array(z.string()).default([]),
     image: z.string().optional(), // facultatif : image de couverture (dans public/)
     imageAlt: z.string().optional(),

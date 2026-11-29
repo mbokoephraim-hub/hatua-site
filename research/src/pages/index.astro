@@ -6,6 +6,7 @@ import { KIND_INFO, getRecherches, type Kind } from '../utils/recherches';
 
 const all = await getRecherches();
 const live = all.filter((r) => r.data.kind === 'campagne' && r.data.status === 'en-cours');
+const featured = live.find((r) => r.data.externalUrl);
 const latest = all.slice(0, 6);
 const kinds = Object.keys(KIND_INFO) as Kind[];
 const count = (k: Kind) => all.filter((r) => r.data.kind === k).length;
@@ -16,12 +17,29 @@ const pillars = [
 ];
 ---
 <BaseLayout current="accueil">
+  {featured && (
+    <section class="relative overflow-hidden bg-secondary text-white" aria-labelledby="enquete-une">
+      <div class="absolute -right-20 -top-24 h-80 w-80 rounded-full bg-white/5" aria-hidden="true"></div>
+      <div class="container-r relative grid items-center gap-8 py-12 md:py-16 lg:grid-cols-[1fr_auto]">
+        <div>
+          <span class="chip chip-live">Enquête en cours</span>
+          <h1 id="enquete-une" class="mt-4 max-w-3xl text-4xl font-bold leading-[1.1] !text-white sm:text-5xl">{featured.data.title}</h1>
+          <p class="mt-4 max-w-2xl text-lg leading-relaxed text-white/90">Tu as fait tes humanités à Kinshasa et tu étudies, ou as étudié, hors de RDC ? Ta voix aidera les élèves qui partiront après toi.</p>
+          {featured.data.highlights.length > 0 && <ul class="mt-5 flex flex-wrap gap-2">{featured.data.highlights.map((h) => <li class="chip chip-miel">{h}</li>)}</ul>}
+        </div>
+        <div class="flex flex-col items-start gap-3 lg:items-center">
+          <a href={featured.data.externalUrl} class="btn btn-light cta-xl">{featured.data.externalLabel ?? 'Participer'} <Icon name="arrow" size={22} /></a>
+          <a href={`/r/${featured.id}/`} class="text-sm font-semibold text-white/85 underline underline-offset-4 hover:text-white">En savoir plus sur l’enquête</a>
+        </div>
+      </div>
+    </section>
+  )}
   <section class="relative overflow-hidden bg-primary text-white">
     <div class="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/5" aria-hidden="true"></div>
     <div class="absolute -bottom-32 left-1/3 h-80 w-80 rounded-full bg-accent/10" aria-hidden="true"></div>
     <div class="container-r relative py-16 md:py-24">
       <span class="eyebrow !text-accent">HATUA Research &amp; Impact</span>
-      <h1 class="mt-4 max-w-3xl text-4xl font-bold leading-[1.1] !text-white sm:text-5xl lg:text-6xl">Comprendre pour mieux accompagner.</h1>
+      {featured ? <h2 class="mt-4 max-w-3xl text-4xl font-bold leading-[1.1] !text-white sm:text-5xl lg:text-6xl">Comprendre pour mieux accompagner.</h2> : <h1 class="mt-4 max-w-3xl text-4xl font-bold leading-[1.1] !text-white sm:text-5xl lg:text-6xl">Comprendre pour mieux accompagner.</h1>}
       <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/85">Toutes les données, campagnes de recherche, études, revues et rapports de HATUA Foundation, réunis au même endroit pour informer, outiller et mener des campagnes à fort impact.</p>
       <form action="/bibliotheque/" method="get" class="mt-8 flex max-w-xl items-center gap-2 rounded-full bg-white p-1.5 shadow-xl" role="search">
         <label for="q" class="sr-only">Rechercher dans la bibliothèque</label>
