@@ -4,13 +4,17 @@ summary: "Enquête auprès de 300 jeunes de la diaspora : que vivent-ils en arri
 kind: campagne
 date: 2026-11-29
 authors: ["HATUA Research & Impact"]
-status: a-venir
+status: en-cours
 period: "Décembre 2026 – mai 2027 (six mois)"
 place: "En ligne · diaspora (Europe, Amérique du Nord) et pays du Maghreb"
 population: "300 jeunes ayant terminé leurs humanités à Kinshasa puis étudiant ou ayant étudié hors de RDC"
 tags: ["Diaspora", "Orientation scolaire", "Enquête", "Transition études supérieures"]
+externalUrl: "https://research.hatuafoundation.org/enquete/"
+externalLabel: "Répondre au questionnaire (12 à 15 min, anonyme)"
 draft: false
 ---
+
+**Tu as terminé tes humanités à Kinshasa et tu étudies (ou as étudié) hors de RDC ? [Réponds au questionnaire](https://research.hatuafoundation.org/enquete/) : 30 questions, 12 à 15 minutes, anonyme, sur téléphone.**
 
 Chaque année, des jeunes terminent leurs humanités à Kinshasa puis partent poursuivre leurs études hors de la RDC. Que vivent-ils en arrivant ? Leur niveau leur a-t-il permis de suivre ? Qu'est-ce qui les a aidés, et qu'est-ce qui leur a manqué ? Pour le savoir, HATUA Foundation donne la parole à ceux qui l'ont vécu.
 
