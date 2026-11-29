@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ENQUETE } from '../../data/enquete.mjs';
+import { ENQUETE_ENDPOINT } from '../../data/enquete-config.mjs';
+
+const open = Boolean(ENQUETE_ENDPOINT);
+const nQ = ENQUETE.questions.length;
+---
+<BaseLayout title="Enquête : De Kinshasa aux études à l’étranger" description="Questionnaire anonyme de 12 à 15 minutes pour les jeunes qui ont terminé leurs humanités à Kinshasa puis étudient ou ont étudié hors de RDC." current="campagnes" noindex={true}>
+  <section class="bg-secondary py-12 text-white">
+    <div class="container-r">
+      <span class="eyebrow" style="color:var(--color-accent)">Questionnaire d’enquête · HATUA Research &amp; Impact</span>
+      <h1 class="mt-2 max-w-3xl text-4xl font-bold" style="color:#fff">De Kinshasa aux études à l’étranger</h1>
+      <p class="mt-3 max-w-2xl text-lg" style="color:#f3e9df">Enquête auprès de 300 jeunes qui ont terminé leurs humanités à Kinshasa et qui étudient ou ont étudié hors de RDC.</p>
+      <p class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-bold" style="color:var(--color-accent)"><span>{nQ} questions</span><span>12 à 15 minutes</span><span>Anonyme</span><span>Pensé pour le téléphone</span></p>
+    </div>
+  </section>
+
+  <div class="container-r my-10 max-w-3xl">
+    {!open && (
+      <p class="mb-8 rounded-2xl border border-dashed border-line bg-white p-5 text-center font-semibold text-muted">L’ouverture de l’enquête est imminente. Revenez très bientôt : le questionnaire sera disponible à cette adresse.</p>
+    )}
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class="rounded-2xl bg-sand p-5"><h2 class="font-display text-base font-bold">Pourquoi cette enquête ?</h2><p class="mt-2 text-sm leading-relaxed">Tu es la personne la mieux placée pour dire ce que l’école de Kinshasa t’a donné, ce qui t’a manqué et ce que tu as vécu à l’arrivée. Tes réponses aideront les élèves qui partiront après toi.</p></div>
+      <div class="card p-5"><h2 class="font-display text-base font-bold">Tes données</h2><p class="mt-2 text-sm leading-relaxed">Les réponses sont anonymes. Tu peux arrêter ou retirer tes réponses à tout moment. Elles ne servent qu’à cette étude.</p></div>
+    </div>
+
+    <details class="card mt-4 p-5 text-sm leading-relaxed">
+      <summary class="cursor-pointer font-display font-bold text-primary">Information complète avant de participer</summary>
+      <div class="prose-r mt-3 !text-sm">
+        <p><strong>Qui mène l’enquête ?</strong> Le pôle HATUA Research &amp; Impact de HATUA Foundation (Kinshasa, RDC).</p>
+        <p><strong>Participation volontaire.</strong> Tu es libre de répondre ou non, de passer une question et d’arrêter à tout moment, sans aucune conséquence. Si tu as moins de 18 ans, demande l’accord d’un parent ou d’un tuteur avant de participer.</p>
+        <p><strong>Anonymat.</strong> Nous ne te demandons ni ton nom, ni ton adresse, ni ton établissement. Nous n’enregistrons pas ton adresse IP. Les réponses sont analysées ensemble, jamais une par une.</p>
+        <p><strong>Usage des réponses.</strong> Elles servent uniquement à produire des statistiques et des analyses, publiées sous forme de résultats agrégés (article, infographies, restitution). Aucune réponse individuelle n’est publiée ni transmise à un tiers. Les résultats ne sont diffusés qu’après vérification.</p>
+        <p><strong>Ta question libre (n° 30).</strong> Elle peut être citée de façon anonyme dans l’article. N’y écris pas ton nom ni celui d’une personne ou d’une école identifiable.</p>
+        <p><strong>Témoignage (facultatif).</strong> À la fin, tu peux proposer de témoigner. Ton contact est alors enregistré à part, séparément de tes réponses, et utilisé uniquement pour te proposer cet échange. Il n’est jamais publié sans ton accord.</p>
+        <p><strong>Retirer tes réponses.</strong> Les réponses étant anonymes, nous ne pouvons pas les retrouver après envoi. Tu peux donc arrêter à tout moment avant d’envoyer : rien n’est enregistré tant que tu n’as pas cliqué sur « Envoyer mes réponses ».</p>
+        <p><strong>Une question ?</strong> Écris-nous via <a href="https://hatuafoundation.org/contact/">hatuafoundation.org/contact</a>.</p>
+      </div>
+    </details>
+
+    <form id="enquete" class="mt-6" novalidate autocomplete="off" data-open={open ? '1' : '0'}>
+      <label class="flex items-start gap-3 rounded-2xl border-2 border-primary bg-white p-4 font-semibold text-primary">
+        <input type="checkbox" id="consent" name="consent" class="mt-1 h-5 w-5 shrink-0 accent-[#2e4b3c]" />
+        <span>J’ai lu ces informations et j’accepte de participer à l’enquête.</span>
+      </label>
+      <p class="mt-3 text-xs text-muted">Légende : <strong>1 réponse</strong> = un seul choix · <strong>2 ou 3 réponses max.</strong> · <strong>plusieurs réponses</strong> = tu peux cocher plusieurs cases · <strong>réponse libre</strong> = écris avec tes mots.</p>
+
+      <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Ne pas remplir <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+      <div id="progress" class="sticky top-0 z-20 -mx-1 mt-4 bg-cream/95 px-1 py-2 backdrop-blur">
+        <div class="flex items-center justify-between text-xs font-bold text-primary"><span id="progress-text">0 / {nQ} questions</span><span>Anonyme</span></div>
+        <div class="mt-1 h-2 overflow-hidden rounded-full bg-sand"><div id="progress-bar" class="h-full w-0 rounded-full bg-primary transition-all"></div></div>
+      </div>
+
+      {ENQUETE.sections.map((sec) => (
+        <section class="mt-8" aria-labelledby={`sec-${sec.id}`}>
+          <div class="flex items-center gap-3">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-secondary font-display font-bold text-accent">{sec.id}</span>
+            <div><h2 id={`sec-${sec.id}`} class="font-display text-xl font-bold leading-tight">{sec.title}</h2><p class="text-sm text-muted">{sec.sub}</p></div>
+          </div>
+          <div class="mt-4 space-y-4">
+            {ENQUETE.questions.filter((q) => q.s === sec.id).map((q) => (
+              <fieldset class="card p-4 sm:p-5" data-q={q.n} data-type={q.type} data-max={q.max ?? ''} data-optional={q.optional ? '1' : '0'}>
+                <legend class="sr-only">Question {q.n}</legend>
+                <div class="flex items-start justify-between gap-3">
+                  <p class="flex gap-3 font-display font-semibold leading-snug"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-secondary text-sm text-white">{q.n}</span><span>{q.label}</span></p>
+                  <span class={`shrink-0 rounded-md px-2 py-1 text-[.65rem] font-extrabold uppercase tracking-wide ${q.type === 'radio' ? 'bg-primary-50 text-primary' : q.type === 'text' ? 'bg-accent/60 text-[#6a4a12]' : 'bg-secondary-50 text-secondary'}`}>{q.type === 'radio' ? '1 réponse' : q.type === 'text' ? 'Réponse libre' : q.max ? `${q.max} réponses max.` : 'Plusieurs réponses'}</span>
+                </div>
+                {q.type === 'text' ? (
+                  <textarea name={`Q${q.n}`} rows="5" maxlength="2000" class="mt-3 w-full rounded-xl border border-line bg-white p-3 text-base" placeholder="Écris avec tes mots (facultatif)"></textarea>
+                ) : (
+                  <div class="mt-3 grid gap-2 sm:grid-cols-2">
+                    {q.options.map((o, i) => (
+                      <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-white px-3 py-2.5 text-[.95rem] has-[:checked]:border-primary has-[:checked]:bg-primary-50">
+                        <input type={q.type === 'radio' ? 'radio' : 'checkbox'} name={`Q${q.n}`} value={o} data-exclusive={q.exclusive?.includes(o) ? '1' : '0'} class="mt-1 h-4 w-4 shrink-0 accent-[#2e4b3c]" />
+                        <span>{o}</span>
+                      </label>
+                    ))}
+                  </div>
+                )}
+                {q.other && <input type="text" name={`Q${q.n}_autre`} maxlength="120" class="mt-3 hidden w-full rounded-xl border border-line bg-white p-3 text-base" placeholder="Précise (facultatif)" data-other-for={q.n} data-other-label={q.other} />}
+                {q.followUp && <div class="mt-3 hidden" data-followup-for={q.n} data-followup-when={q.followUp.when}><label class="text-sm font-semibold">{q.followUp.label}<input type="text" name={q.followUp.name} maxlength="80" class="mt-1 w-full rounded-xl border border-line bg-white p-3 text-base font-normal" /></label></div>}
+                <p class="mt-2 hidden text-sm font-semibold text-secondary" data-error>Merci de répondre à cette question.</p>
+              </fieldset>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <section class="mt-8 rounded-2xl border-2 border-primary bg-white p-5">
+        <h2 class="font-display text-lg font-bold text-primary">Pour finir · {ENQUETE.testimony.label}</h2>
+        <p class="mt-1 text-sm">{ENQUETE.testimony.note}</p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          {ENQUETE.testimony.options.map((o) => (
+            <label class="flex cursor-pointer items-center gap-2 rounded-xl border border-line px-3 py-2 text-[.95rem] has-[:checked]:border-primary has-[:checked]:bg-primary-50"><input type="radio" name="temoignage" value={o} class="h-4 w-4 accent-[#2e4b3c]" /><span>{o}</span></label>
+          ))}
+        </div>
+        <div id="contact-box" class="mt-3 hidden"><label class="text-sm font-semibold">{ENQUETE.testimony.contactLabel}<input type="text" id="contact" maxlength="120" class="mt-1 w-full rounded-xl border border-line bg-white p-3 text-base font-normal" placeholder="+243… ou prenom@exemple.com" /></label></div>
+      </section>
+
+      <p id="form-error" class="mt-6 hidden rounded-xl bg-secondary-50 p-4 text-sm font-semibold text-secondary" role="alert"></p>
+      <div class="mt-6 flex flex-wrap items-center gap-4">
+        <button type="submit" id="submit" class="btn btn-primary" disabled={!open}>Envoyer mes réponses</button>
+        <span class="text-sm text-muted">{open ? 'Rien n’est enregistré tant que tu n’as pas cliqué.' : 'Envoi indisponible pour le moment.'}</span>
+      </div>
+    </form>
+
+    <div id="merci" class="mt-8 hidden rounded-2xl bg-primary-50 p-8 text-center">
+      <h2 class="font-display text-2xl font-bold text-primary">Merci pour ton temps et ta confiance.</h2>
+      <p class="mt-3">Tes réponses ont bien été envoyées. Si tu connais d’autres jeunes concernés, partage-leur ce questionnaire : <strong>idéalement avec deux camarades</strong>.</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <a id="share-wa" class="btn btn-primary btn-small" href="#" rel="noopener">Partager sur WhatsApp</a>
+        <button type="button" id="share-copy" class="btn btn-outline btn-small">Copier le lien</button>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline define:vars={{ endpoint: ENQUETE_ENDPOINT, total: nQ }}>
+    (function () {
+      var form = document.getElementById('enquete');
+      var merci = document.getElementById('merci');
+      var errBox = document.getElementById('form-error');
+      var submitBtn = document.getElementById('submit');
+      var fields = Array.prototype.slice.call(form.querySelectorAll('fieldset[data-q]'));
+      var DONE = 'hatua-enquete-envoyee';
+
+      // Source de diffusion (ex. ?s=ambassadeur-fr-01) mémorisée pour le suivi
+      var params = new URLSearchParams(location.search);
+      var source = (params.get('s') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40);
+      try { if (source) sessionStorage.setItem('hatua-src', source); else source = sessionStorage.getItem('hatua-src') || ''; } catch (e) {}
+
+      function values(fs) {
+        var name = 'Q' + fs.dataset.q;
+        if (fs.dataset.type === 'text') return fs.querySelector('textarea').value.trim() ? [fs.querySelector('textarea').value.trim()] : [];
+        return Array.prototype.slice.call(fs.querySelectorAll('input[name="' + name + '"]:checked')).map(function (i) { return i.value; });
+      }
+      function updateProgress() {
+        var n = fields.filter(function (fs) { return values(fs).length > 0; }).length;
+        document.getElementById('progress-text').textContent = n + ' / ' + total + ' questions';
+        document.getElementById('progress-bar').style.width = Math.round(n * 100 / total) + '%';
+      }
+      function refreshConditionals(fs) {
+        var vals = values(fs);
+        var other = fs.querySelector('[data-other-for]');
+        if (other) { var show = vals.indexOf(other.dataset.otherLabel) > -1; other.classList.toggle('hidden', !show); if (!show) other.value = ''; }
+        var fu = fs.querySelector('[data-followup-for]');
+        if (fu) { var s2 = vals.indexOf(fu.dataset.followupWhen) > -1; fu.classList.toggle('hidden', !s2); if (!s2) fu.querySelector('input').value = ''; }
+      }
+
+      form.addEventListener('change', function (e) {
+        var t = e.target, fs = t.closest && t.closest('fieldset[data-q]');
+        if (t.id === 'consent') { errBox.classList.add('hidden'); return; }
+        if (t.name === 'temoignage') { document.getElementById('contact-box').classList.toggle('hidden', t.value === 'Non, merci'); return; }
+        if (!fs) return;
+        if (t.type === 'checkbox') {
+          var boxes = Array.prototype.slice.call(fs.querySelectorAll('input[type=checkbox]'));
+          if (t.checked && t.dataset.exclusive === '1') boxes.forEach(function (b) { if (b !== t) b.checked = false; });
+          else if (t.checked) boxes.forEach(function (b) { if (b.dataset.exclusive === '1') b.checked = false; });
+          var max = parseInt(fs.dataset.max, 10);
+          if (max && boxes.filter(function (b) { return b.checked; }).length > max) { t.checked = false; var er = fs.querySelector('[data-error]'); er.textContent = 'Tu peux cocher ' + max + ' réponses au maximum.'; er.classList.remove('hidden'); return; }
+        }
+        fs.querySelector('[data-error]').classList.add('hidden');
+        refreshConditionals(fs); updateProgress();
+      });
+      form.addEventListener('input', function (e) { if (e.target.tagName === 'TEXTAREA') updateProgress(); });
+
+      function showThanks() {
+        form.classList.add('hidden'); document.getElementById('progress').classList.add('hidden');
+        merci.classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' });
+        var url = location.origin + location.pathname;
+        var msg = 'Enquête HATUA : tu as fait tes humanités à Kinshasa et tu étudies (ou as étudié) hors de RDC ? Réponds en 12 à 15 min, anonyme : ' + url;
+        document.getElementById('share-wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+        document.getElementById('share-copy').onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { document.getElementById('share-copy').textContent = 'Lien copié ✓'; }); };
+      }
+
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (!endpoint) return;
+        errBox.classList.add('hidden');
+        if (form.website.value) return; // anti-robot
+        if (!document.getElementById('consent').checked) { errBox.textContent = 'Merci de cocher la case d’accord au début du questionnaire.'; errBox.classList.remove('hidden'); document.getElementById('consent').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+        var missing = null;
+        fields.forEach(function (fs) {
+          var err = fs.querySelector('[data-error]');
+          var ok = fs.dataset.optional === '1' || values(fs).length > 0;
+          if (!ok) { err.textContent = 'Merci de répondre à cette question.'; err.classList.remove('hidden'); if (!missing) missing = fs; } else err.classList.add('hidden');
+        });
+        if (missing) { errBox.textContent = 'Il reste des questions sans réponse. Elles sont signalées en rouge.'; errBox.classList.remove('hidden'); missing.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+        var tem = (form.querySelector('input[name=temoignage]:checked') || {}).value || '';
+        var contact = document.getElementById('contact').value.trim();
+        if (tem && tem !== 'Non, merci' && !contact) { errBox.textContent = 'Indique ton contact pour le témoignage, ou choisis « Non, merci ».'; errBox.classList.remove('hidden'); document.getElementById('contact').focus(); return; }
+
+        var data = { kind: 'reponse', source: source, temoignage: tem };
+        fields.forEach(function (fs) {
+          var n = fs.dataset.q, v = values(fs);
+          var other = fs.querySelector('[data-other-for]');
+          if (other && other.value.trim()) v = v.map(function (x) { return x === other.dataset.otherLabel ? x + ' : ' + other.value.trim() : x; });
+          data['Q' + n] = v.join(' | ');
+        });
+        var fu = form.querySelector('input[name=Q19b]'); if (fu) data.Q19b = fu.value.trim();
+
+        submitBtn.disabled = true; submitBtn.textContent = 'Envoi…';
+        function post(obj) { return fetch(endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ payload: JSON.stringify(obj) }) }); }
+        post(data).then(function () {
+          if (tem && tem !== 'Non, merci' && contact) return post({ kind: 'contact', temoignage: tem, contact: contact });
+        }).then(function () {
+          try { localStorage.setItem(DONE, '1'); } catch (e) {}
+          showThanks();
+        }).catch(function () {
+          submitBtn.disabled = false; submitBtn.textContent = 'Envoyer mes réponses';
+          errBox.textContent = 'L’envoi a échoué (connexion ?). Tes réponses sont toujours à l’écran : réessaie dans un instant.'; errBox.classList.remove('hidden');
+        });
+      });
+      updateProgress();
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,594 @@
+{
+  "cols": [
+    {
+      "key": "date",
+      "header": "Date"
+    },
+    {
+      "key": "semaine",
+      "header": "Semaine"
+    },
+    {
+      "key": "zone",
+      "header": "Zone"
+    },
+    {
+      "key": "source",
+      "header": "Source (ambassadeur / canal)"
+    },
+    {
+      "key": "Q1",
+      "header": "Q1 Genre",
+      "q": 1
+    },
+    {
+      "key": "Q2",
+      "header": "Q2 Âge",
+      "q": 2
+    },
+    {
+      "key": "Q3",
+      "header": "Q3 Pays",
+      "q": 3
+    },
+    {
+      "key": "Q4",
+      "header": "Q4 Année de départ",
+      "q": 4
+    },
+    {
+      "key": "Q5",
+      "header": "Q5 Situation",
+      "q": 5
+    },
+    {
+      "key": "Q6",
+      "header": "Q6 Niveau d’études",
+      "q": 6
+    },
+    {
+      "key": "Q7",
+      "header": "Q7 Type d’école",
+      "q": 7
+    },
+    {
+      "key": "Q8",
+      "header": "Q8 Section humanités",
+      "q": 8
+    },
+    {
+      "key": "Q9",
+      "header": "Q9 Examen d’État",
+      "q": 9
+    },
+    {
+      "key": "Q10",
+      "header": "Q10 Accompagnement orientation",
+      "q": 10
+    },
+    {
+      "key": "Q11",
+      "header": "Q11 Raisons du départ",
+      "q": 11
+    },
+    {
+      "key": "Q12",
+      "header": "Q12 Influences",
+      "q": 12
+    },
+    {
+      "key": "Q13",
+      "header": "Q13 Domaine d’études",
+      "q": 13
+    },
+    {
+      "key": "Q14",
+      "header": "Q14 Lien domaine/section",
+      "q": 14
+    },
+    {
+      "key": "Q15",
+      "header": "Q15 Niveau d’information",
+      "q": 15
+    },
+    {
+      "key": "Q16",
+      "header": "Q16 Niveau suffisant",
+      "q": 16
+    },
+    {
+      "key": "Q17",
+      "header": "Q17 Matières à écart",
+      "q": 17
+    },
+    {
+      "key": "Q18",
+      "header": "Q18 Méthodes difficiles",
+      "q": 18
+    },
+    {
+      "key": "Q19",
+      "header": "Q19 Langue obstacle",
+      "q": 19
+    },
+    {
+      "key": "Q19b",
+      "header": "Q19b Langue des cours"
+    },
+    {
+      "key": "Q20",
+      "header": "Q20 Difficultés 1re année",
+      "q": 20
+    },
+    {
+      "key": "Q21",
+      "header": "Q21 Ressenti psychologique",
+      "q": 21
+    },
+    {
+      "key": "Q22",
+      "header": "Q22 Soutien",
+      "q": 22
+    },
+    {
+      "key": "Q23",
+      "header": "Q23 Délai d’adaptation",
+      "q": 23
+    },
+    {
+      "key": "Q24",
+      "header": "Q24 Parcours",
+      "q": 24
+    },
+    {
+      "key": "Q25",
+      "header": "Q25 Raison réorientation/abandon",
+      "q": 25
+    },
+    {
+      "key": "Q26",
+      "header": "Q26 Stage",
+      "q": 26
+    },
+    {
+      "key": "Q27",
+      "header": "Q27 Situation professionnelle",
+      "q": 27
+    },
+    {
+      "key": "Q28",
+      "header": "Q28 Obstacles emploi",
+      "q": 28
+    },
+    {
+      "key": "Q29",
+      "header": "Q29 Si c’était à refaire",
+      "q": 29
+    },
+    {
+      "key": "Q30",
+      "header": "Q30 Conseil libre",
+      "q": 30
+    },
+    {
+      "key": "temoignage",
+      "header": "Accepte de témoigner"
+    }
+  ],
+  "ZONES": {
+    "Europe": [
+      "France",
+      "Belgique",
+      "Suisse",
+      "Allemagne",
+      "Royaume-Uni"
+    ],
+    "Amérique du Nord": [
+      "Canada",
+      "États-Unis"
+    ],
+    "Maghreb": [
+      "Maroc",
+      "Algérie",
+      "Tunisie"
+    ],
+    "Autres": [
+      "Afrique du Sud",
+      "Autre pays"
+    ]
+  },
+  "CIBLES_ZONE": {
+    "Europe": 120,
+    "Amérique du Nord": 70,
+    "Maghreb": 80,
+    "Autres": 30
+  },
+  "CIBLE_TOTALE": 300,
+  "questions": [
+    {
+      "n": 1,
+      "short": "Genre",
+      "options": [
+        "Une femme",
+        "Un homme",
+        "Je préfère ne pas répondre"
+      ],
+      "label": "Tu es :"
+    },
+    {
+      "n": 2,
+      "short": "Âge",
+      "options": [
+        "17 à 19 ans",
+        "20 à 22 ans",
+        "23 à 25 ans",
+        "26 à 29 ans",
+        "30 ans et plus"
+      ],
+      "label": "Quel âge as-tu ?"
+    },
+    {
+      "n": 3,
+      "short": "Pays",
+      "options": [
+        "France",
+        "Belgique",
+        "Suisse",
+        "Allemagne",
+        "Royaume-Uni",
+        "Canada",
+        "États-Unis",
+        "Maroc",
+        "Algérie",
+        "Tunisie",
+        "Afrique du Sud",
+        "Autre pays"
+      ],
+      "label": "Dans quel pays étudies-tu ou as-tu étudié ?"
+    },
+    {
+      "n": 4,
+      "short": "Année de départ",
+      "options": [
+        "Avant 2018",
+        "2018 à 2020",
+        "2021 à 2023",
+        "2024 ou après"
+      ],
+      "label": "En quelle année as-tu quitté la RDC pour tes études ?"
+    },
+    {
+      "n": 5,
+      "short": "Situation",
+      "options": [
+        "Je suis encore en études",
+        "Diplômé(e), je travaille",
+        "Diplômé(e), je cherche un emploi",
+        "J’ai interrompu mes études",
+        "Je suis rentré(e) en RDC",
+        "Autre"
+      ],
+      "label": "Quelle est ta situation aujourd’hui ?"
+    },
+    {
+      "n": 6,
+      "short": "Niveau d’études",
+      "options": [
+        "Année de langue ou préparatoire",
+        "Bac+1 ou Bac+2",
+        "Licence ou Bachelor (Bac+3)",
+        "Master (Bac+5)",
+        "Doctorat",
+        "Formation professionnelle ou BTS"
+      ],
+      "label": "Quel est le niveau d’études le plus élevé que tu as atteint (ou que tu prépares) ?"
+    },
+    {
+      "n": 7,
+      "short": "Type d’école",
+      "options": [
+        "École publique (officielle)",
+        "École conventionnée catholique",
+        "École conventionnée protestante",
+        "Autre école conventionnée",
+        "École privée congolaise",
+        "École étrangère (française, belge…)"
+      ],
+      "label": "Dans quel type d’école as-tu terminé tes humanités ?"
+    },
+    {
+      "n": 8,
+      "short": "Section humanités",
+      "options": [
+        "Scientifique (math-physique, chimie-biologie)",
+        "Littéraire (latin-philo)",
+        "Commerciale et gestion",
+        "Pédagogie générale",
+        "Technique (électricité, mécanique, construction…)",
+        "Sociale",
+        "Autre"
+      ],
+      "label": "Quelle section as-tu suivie aux humanités ?"
+    },
+    {
+      "n": 9,
+      "short": "Examen d’État",
+      "options": [
+        "Moins de 60 %",
+        "60 à 69 %",
+        "70 à 79 %",
+        "80 % et plus",
+        "Je préfère ne pas répondre"
+      ],
+      "label": "Quel pourcentage as-tu obtenu à l’Examen d’État ?"
+    },
+    {
+      "n": 10,
+      "short": "Accompagnement orientation",
+      "options": [
+        "Non, aucun",
+        "Oui, à l’école (préfet, enseignant, conseiller)",
+        "Oui, par une agence ou un consultant d’études",
+        "Oui, par ma famille ou des proches",
+        "Oui, par un salon ou une séance d’information",
+        "Oui, par mes propres recherches sur internet"
+      ],
+      "label": "Avant de partir, as-tu reçu un accompagnement à l’orientation ?"
+    },
+    {
+      "n": 11,
+      "short": "Raisons du départ",
+      "options": [
+        "La qualité des études",
+        "Un diplôme reconnu à l’international",
+        "Les perspectives d’emploi",
+        "Les conditions d’études en RDC",
+        "Une bourse obtenue",
+        "Rejoindre de la famille",
+        "Une filière qui n’existe pas en RDC",
+        "Autre"
+      ],
+      "label": "Quelles ont été les principales raisons de ton départ ?"
+    },
+    {
+      "n": 12,
+      "short": "Influences",
+      "options": [
+        "Moi-même",
+        "Mes parents",
+        "D’autres membres de la famille",
+        "Des amis ou anciens élèves déjà partis",
+        "L’école ou un enseignant",
+        "Une agence d’études",
+        "Les réseaux sociaux",
+        "La diaspora congolaise"
+      ],
+      "label": "Qui ou quoi a le plus influencé ton choix du pays et de la filière ?"
+    },
+    {
+      "n": 13,
+      "short": "Domaine d’études",
+      "options": [
+        "Sciences et ingénierie",
+        "Informatique et numérique",
+        "Médecine et santé",
+        "Économie, gestion, commerce",
+        "Droit et sciences politiques",
+        "Lettres, langues, communication",
+        "Sciences sociales, psychologie",
+        "Arts, architecture, design",
+        "Autre"
+      ],
+      "label": "Dans quel domaine as-tu étudié à l’étranger ?"
+    },
+    {
+      "n": 14,
+      "short": "Lien domaine/section",
+      "options": [
+        "Oui, un lien direct",
+        "Oui, en partie",
+        "Non, aucun lien"
+      ],
+      "label": "Ce domaine avait-il un lien avec ta section aux humanités ?"
+    },
+    {
+      "n": 15,
+      "short": "Niveau d’information",
+      "options": [
+        "Très bien informé(e)",
+        "Assez bien",
+        "Peu informé(e)",
+        "Pas du tout"
+      ],
+      "label": "Avant de partir, te sentais-tu bien informé(e) sur les études et la vie dans ce pays ?"
+    },
+    {
+      "n": 16,
+      "short": "Niveau suffisant",
+      "options": [
+        "Oui, tout à fait",
+        "Plutôt oui",
+        "Plutôt non",
+        "Pas du tout"
+      ],
+      "label": "Ton niveau acquis à Kinshasa t’a-t-il permis de suivre en première année ?"
+    },
+    {
+      "n": 17,
+      "short": "Matières à écart",
+      "options": [
+        "Mathématiques",
+        "Sciences (physique, chimie, biologie)",
+        "Informatique",
+        "Expression écrite dans la langue des cours",
+        "Anglais",
+        "Méthodologie (rédaction, recherche)",
+        "Aucun écart particulier"
+      ],
+      "label": "Dans quelles matières l’écart de niveau a-t-il été le plus fort ?"
+    },
+    {
+      "n": 18,
+      "short": "Méthodes difficiles",
+      "options": [
+        "Travailler en autonomie, s’organiser",
+        "Le travail de groupe",
+        "La prise de parole, les exposés",
+        "La recherche documentaire",
+        "Les outils numériques",
+        "Le système d’évaluation, les examens",
+        "Aucune difficulté particulière"
+      ],
+      "label": "Quelles méthodes de travail ont été les plus difficiles ?"
+    },
+    {
+      "n": 19,
+      "short": "Langue obstacle",
+      "options": [
+        "Oui, un obstacle majeur : les cours n’étaient pas en français",
+        "Oui, quelques difficultés (vocabulaire, accent, expression)",
+        "Non, aucun obstacle"
+      ],
+      "label": "La langue a-t-elle été un obstacle dans tes études ?"
+    },
+    {
+      "n": 20,
+      "short": "Difficultés 1re année",
+      "options": [
+        "Académiques",
+        "Linguistiques",
+        "Financières",
+        "Administratives (visa, titre de séjour)",
+        "Trouver un logement",
+        "Solitude, isolement",
+        "Discrimination, racisme",
+        "Climat, alimentation, mode de vie"
+      ],
+      "label": "Quelles difficultés as-tu rencontrées pendant ta première année ?"
+    },
+    {
+      "n": 21,
+      "short": "Ressenti psychologique",
+      "options": [
+        "Un stress ou une anxiété importants",
+        "De la solitude",
+        "Le mal du pays",
+        "Une perte de confiance en moi",
+        "Un épuisement, une grande fatigue",
+        "Une pression liée aux attentes de ma famille",
+        "Rien de particulier"
+      ],
+      "label": "Sur le plan psychologique, qu’as-tu ressenti pendant la première année ?"
+    },
+    {
+      "n": 22,
+      "short": "Soutien",
+      "options": [
+        "Ma famille",
+        "Des amis congolais",
+        "Des amis du pays d’accueil",
+        "Mon église ou une communauté",
+        "Un service d’aide de l’université",
+        "Un psychologue",
+        "Personne"
+      ],
+      "label": "Quand ça n’allait pas, vers qui t’es-tu tourné(e) ?"
+    },
+    {
+      "n": 23,
+      "short": "Délai d’adaptation",
+      "options": [
+        "Moins de 3 mois",
+        "3 à 6 mois",
+        "6 mois à 1 an",
+        "Plus d’un an",
+        "Je ne me sens pas encore adapté(e)"
+      ],
+      "label": "Combien de temps t’a-t-il fallu pour te sentir vraiment adapté(e) ?"
+    },
+    {
+      "n": 24,
+      "short": "Parcours",
+      "options": [
+        "Réussi chaque année du premier coup",
+        "Redoublé une ou plusieurs années",
+        "Changé de filière",
+        "Changé d’établissement ou de pays",
+        "Interrompu tes études un moment",
+        "Abandonné tes études"
+      ],
+      "label": "Depuis ton arrivée, as-tu…"
+    },
+    {
+      "n": 25,
+      "short": "Raison réorientation/abandon",
+      "options": [
+        "Le niveau était trop élevé",
+        "La filière ne me correspondait pas",
+        "Des problèmes financiers",
+        "Des problèmes de papiers",
+        "Ma santé ou mon moral",
+        "Un travail à côté des études",
+        "Des raisons familiales",
+        "Pas concerné(e)"
+      ],
+      "label": "Si tu as redoublé, changé de filière ou abandonné, quelle en était la raison principale ?"
+    },
+    {
+      "n": 26,
+      "short": "Stage",
+      "options": [
+        "Oui, facilement",
+        "Oui, mais difficilement",
+        "Non, je n’en ai pas trouvé",
+        "Je n’en ai pas encore cherché"
+      ],
+      "label": "As-tu trouvé un stage pendant tes études ?"
+    },
+    {
+      "n": 27,
+      "short": "Situation professionnelle",
+      "options": [
+        "Emploi dans mon domaine d’études",
+        "Emploi hors de mon domaine",
+        "Job étudiant uniquement",
+        "À la recherche d’un emploi",
+        "Entrepreneur(e)",
+        "Pas encore concerné(e)"
+      ],
+      "label": "Quelle est ta situation professionnelle aujourd’hui ?"
+    },
+    {
+      "n": 28,
+      "short": "Obstacles emploi",
+      "options": [
+        "Le manque de réseau",
+        "Le titre de séjour, le permis de travail",
+        "Un diplôme ou une expérience peu reconnus",
+        "La discrimination",
+        "La langue",
+        "Le manque d’expérience",
+        "Aucun obstacle",
+        "Pas encore concerné(e)"
+      ],
+      "label": "Quels obstacles as-tu rencontrés pour trouver un stage ou un emploi ?"
+    },
+    {
+      "n": 29,
+      "short": "Si c’était à refaire",
+      "options": [
+        "Le même pays et la même filière",
+        "Le même pays, une autre filière",
+        "Un autre pays",
+        "Étudier en RDC",
+        "Je ne sais pas"
+      ],
+      "label": "Si c’était à refaire, que choisirais-tu ?"
+    },
+    {
+      "n": 30,
+      "short": "Conseil libre",
+      "label": "Ce que tu aurais voulu savoir ou apprendre à Kinshasa avant de partir, et le conseil que tu donnerais à un élève de 6e qui pense partir :"
+    }
+  ]
+}
