@@ -1,6 +1,6 @@
 /**
  * Génère, à partir de src/data/enquete.mjs :
- *   - operations/google-apps-script.gs  (récepteur des réponses : tableur + e-mails)
+ *   - operations/option-google/google-apps-script.gs  (récepteur des réponses : tableur + e-mails)
  *   - operations/_colonnes.json         (utilisé pour construire suivi-collecte.xlsx)
  * Utilisation : node operations/generer.mjs
  */
@@ -19,6 +19,14 @@ for (const q of ENQUETE.questions) {
 }
 cols.push({ key: 'temoignage', header: 'Accepte de témoigner' });
 writeFileSync(new URL('./_colonnes.json', import.meta.url), JSON.stringify({ cols, ZONES, CIBLES_ZONE, CIBLE_TOTALE, questions: ENQUETE.questions.map(({ n, short, options, label }) => ({ n, short, options, label })) }, null, 2));
+
+// Questionnaire officiel pour la validation côté serveur (module PHP)
+const specPhp = {
+  target: CIBLE_TOTALE, zones: ZONES, zoneTargets: CIBLES_ZONE,
+  testimony: { options: ENQUETE.testimony.options },
+  questions: ENQUETE.questions.map((q) => ({ n: q.n, short: q.short, label: q.label, type: q.type, options: q.options ?? [], max: q.max, other: q.other, exclusive: q.exclusive, optional: q.optional, followUp: q.followUp && { when: q.followUp.when, name: q.followUp.name, short: q.followUp.short } })),
+};
+writeFileSync(new URL('../public/api/enquete-spec.json', import.meta.url), JSON.stringify(specPhp));
 
 const zoneMap = {};
 for (const [z, pays] of Object.entries(ZONES)) for (const p of pays) zoneMap[p] = z;
@@ -127,5 +135,5 @@ function semaineIso_(d) {
 }
 function ok_(msg) { return ContentService.createTextOutput(msg); }
 `;
-writeFileSync(new URL('./google-apps-script.gs', import.meta.url), gs);
+writeFileSync(new URL('./option-google/google-apps-script.gs', import.meta.url), gs);
 console.log('colonnes :', cols.length);

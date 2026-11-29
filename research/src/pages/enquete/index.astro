@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { ENQUETE } from '../../data/enquete.mjs';
-import { ENQUETE_ENDPOINT } from '../../data/enquete-config.mjs';
+import { ENQUETE_ENDPOINT, ENQUETE_OUVERTE } from '../../data/enquete-config.mjs';
 
-const open = Boolean(ENQUETE_ENDPOINT);
+const open = ENQUETE_OUVERTE;
 const nQ = ENQUETE.questions.length;
 ---
 <BaseLayout title="Enquête : De Kinshasa aux études à l’étranger" description="Questionnaire anonyme de 12 à 15 minutes pour les jeunes qui ont terminé leurs humanités à Kinshasa puis étudient ou ont étudié hors de RDC." current="campagnes" noindex={true}>
@@ -18,7 +18,7 @@ const nQ = ENQUETE.questions.length;
 
   <div class="container-r my-10 max-w-3xl">
     {!open && (
-      <p class="mb-8 rounded-2xl border border-dashed border-line bg-white p-5 text-center font-semibold text-muted">L’ouverture de l’enquête est imminente. Revenez très bientôt : le questionnaire sera disponible à cette adresse.</p>
+      <p id="closed-note" class="mb-8 rounded-2xl border border-dashed border-line bg-white p-5 text-center font-semibold text-muted">L’ouverture de l’enquête est imminente. Revenez très bientôt : le questionnaire sera disponible à cette adresse.</p>
     )}
 
     <div class="grid gap-4 sm:grid-cols-2">
@@ -117,7 +117,7 @@ const nQ = ENQUETE.questions.length;
     </div>
   </div>
 
-  <script is:inline define:vars={{ endpoint: ENQUETE_ENDPOINT, total: nQ }}>
+  <script is:inline define:vars={{ endpoint: ENQUETE_ENDPOINT, total: nQ, isOpen: open }}>
     (function () {
       var form = document.getElementById('enquete');
       var merci = document.getElementById('merci');
@@ -129,6 +129,13 @@ const nQ = ENQUETE.questions.length;
       // Source de diffusion (ex. ?s=ambassadeur-fr-01) mémorisée pour le suivi
       var params = new URLSearchParams(location.search);
       var source = (params.get('s') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40);
+      var started = Date.now();
+      var testMode = source === 'test';
+      if (!isOpen && testMode) {
+        submitBtn.disabled = false;
+        var note = document.getElementById('closed-note');
+        if (note) note.textContent = 'MODE TEST : tes réponses seront enregistrées avec la source « test » et pourront être supprimées avant le lancement.';
+      }
       try { if (source) sessionStorage.setItem('hatua-src', source); else source = sessionStorage.getItem('hatua-src') || ''; } catch (e) {}
 
       function values(fs) {
@@ -177,7 +184,7 @@ const nQ = ENQUETE.questions.length;
 
       form.addEventListener('submit', function (ev) {
         ev.preventDefault();
-        if (!endpoint) return;
+        if (!isOpen && !testMode) return;
         errBox.classList.add('hidden');
         if (form.website.value) return; // anti-robot
         if (!document.getElementById('consent').checked) { errBox.textContent = 'Merci de cocher la case d’accord au début du questionnaire.'; errBox.classList.remove('hidden'); document.getElementById('consent').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
@@ -192,7 +199,7 @@ const nQ = ENQUETE.questions.length;
         var contact = document.getElementById('contact').value.trim();
         if (tem && tem !== 'Non, merci' && !contact) { errBox.textContent = 'Indique ton contact pour le témoignage, ou choisis « Non, merci ».'; errBox.classList.remove('hidden'); document.getElementById('contact').focus(); return; }
 
-        var data = { kind: 'reponse', source: source, temoignage: tem };
+        var data = { kind: 'reponse', source: source, temoignage: tem, elapsed: Date.now() - started, website: form.website.value };
         fields.forEach(function (fs) {
           var n = fs.dataset.q, v = values(fs);
           var other = fs.querySelector('[data-other-for]');
@@ -202,15 +209,22 @@ const nQ = ENQUETE.questions.length;
         var fu = form.querySelector('input[name=Q19b]'); if (fu) data.Q19b = fu.value.trim();
 
         submitBtn.disabled = true; submitBtn.textContent = 'Envoi…';
-        function post(obj) { return fetch(endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ payload: JSON.stringify(obj) }) }); }
+        function post(obj) {
+          return fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(obj) }).then(function (r) {
+            return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.error) { var e = new Error(j.error || 'http'); e.info = j; throw e; } return j; });
+          });
+        }
         post(data).then(function () {
-          if (tem && tem !== 'Non, merci' && contact) return post({ kind: 'contact', temoignage: tem, contact: contact });
+          if (tem && tem !== 'Non, merci' && contact) return post({ kind: 'contact', temoignage: tem, contact: contact, source: source });
         }).then(function () {
           try { localStorage.setItem(DONE, '1'); } catch (e) {}
           showThanks();
-        }).catch(function () {
+        }).catch(function (e) {
           submitBtn.disabled = false; submitBtn.textContent = 'Envoyer mes réponses';
-          errBox.textContent = 'L’envoi a échoué (connexion ?). Tes réponses sont toujours à l’écran : réessaie dans un instant.'; errBox.classList.remove('hidden');
+          var msg = 'L’envoi a échoué (connexion ?). Tes réponses sont toujours à l’écran : réessaie dans un instant.';
+          if (e && e.message === 'trop-rapide') msg = 'Tu as répondu très vite. Relis tranquillement tes réponses, puis renvoie.';
+          if (e && e.message === 'throttle') msg = 'Trop d’envois depuis cet appareil aujourd’hui. Réessaie demain.';
+          errBox.textContent = msg; errBox.classList.remove('hidden');
         });
       });
       updateProgress();

@@ -1,4 +1,4 @@
-"""Construit suivi-collecte.xlsx à partir de _colonnes.json (voir generer.mjs)."""
+"""(Option Google) Construit suivi-collecte.xlsx à partir de _colonnes.json (voir generer.mjs)."""
 import json, datetime
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
@@ -6,7 +6,7 @@ from openpyxl.utils import get_column_letter as L
 from openpyxl.formatting.rule import FormulaRule
 from openpyxl.worksheet.datavalidation import DataValidation
 
-spec = json.load(open('_colonnes.json', encoding='utf-8'))
+spec = json.load(open('../_colonnes.json', encoding='utf-8'))
 cols, ZONES, CIBLES, TOTAL = spec['cols'], spec['ZONES'], spec['CIBLES_ZONE'], spec['CIBLE_TOTALE']
 Q = {q['n']: q for q in spec['questions']}
 col = {c['key']: L(i + 1) for i, c in enumerate(cols)}

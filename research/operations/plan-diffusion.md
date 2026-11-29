@@ -1,7 +1,7 @@
 # Plan de diffusion par pays et messages prêts à envoyer
 
 Lien de base : `https://research.hatuafoundation.org/enquete/`
-**Chaque diffuseur a son propre lien** : ajoutez `?s=CODE` (ex. `…/enquete/?s=fr-01`). Le code apparaît dans la colonne *Source* du tableur et dans l'onglet *Ambassadeurs* : vous voyez qui amène des réponses. Codes conseillés : pays en 2 lettres + numéro (`fr-01`, `be-02`, `ma-01`, `ca-01`), ou un canal (`wa-diaspora`, `li-alumni`).
+**Chaque diffuseur a son propre lien** : ajoutez `?s=CODE` (ex. `…/enquete/?s=fr-01`). Le code apparaît dans la colonne *Source* de l'export Excel et dans la rubrique « Réponses par ambassadeur » du tableau de suivi : vous voyez qui amène des réponses. Codes conseillés : pays en 2 lettres + numéro (`fr-01`, `be-02`, `ma-01`, `ca-01`), ou un canal (`wa-diaspora`, `li-alumni`).
 
 ## 1. Cibles indicatives par pays (à valider par l'équipe)
 
@@ -48,8 +48,8 @@ Contacter les directions et associations d'anciens des écoles de Kinshasa pour 
 
 1. **Pilote (semaines 2-3)** : 10 à 15 jeunes de confiance, 2-3 pays. Corrections puis feu vert.
 2. **Lancement général (janvier)** : tous les ambassadeurs envoient le message de lancement la même semaine.
-3. **Relances** : J+7 (rappel doux) et J+21 (message ciblé sur les groupes les moins représentés selon l'onglet *Suivi*).
-4. **Chaque lundi** : ouvrez l'onglet *Suivi*. Si une zone est « En retard » ou un genre sous-représenté, **ciblez-le** (autre ambassadeur, autre groupe, message adapté) ; si une zone est « trop dominante », arrêtez d'y diffuser.
+3. **Relances** : J+7 (rappel doux) et J+21 (message ciblé sur les groupes les moins représentés selon l'tableau de suivi (`/enquete/admin/`)).
+4. **Chaque lundi** : ouvrez l'tableau de suivi (`/enquete/admin/`). Si une zone est « En retard » ou un genre sous-représenté, **ciblez-le** (autre ambassadeur, autre groupe, message adapté) ; si une zone est « trop dominante », arrêtez d'y diffuser.
 5. **Mars** : point d'étape ; ajuster les cibles.
 6. **Fin mai** : dernier appel (« plus que 7 jours ») puis clôture le 31 mai 2027.
 
@@ -99,7 +99,7 @@ Remplacez `LIEN` par votre lien personnel (`https://research.hatuafoundation.org
 ### Remerciement aux participants et aux relais
 > Merci ! Grâce à toi, nous avons déjà [N] réponses. Les résultats seront partagés une fois vérifiés. Continue à relayer le lien autour de toi 🙏
 
-*Ne mettez le chiffre [N] que s'il est exact (onglet Suivi).*
+*Ne mettez le chiffre [N] que s'il est exact (tableau de suivi).*
 
 ## 5. Calendrier de publication sur les réseaux (modèle)
 

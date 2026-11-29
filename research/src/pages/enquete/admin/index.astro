@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Suivi de l’enquête (équipe)" description="Tableau de suivi interne de l’enquête : accès réservé à l’équipe." current="campagnes" noindex={true}>
+  <style is:global>
+    @media print {
+      body > header, body > footer, header[role=banner], .no-print, #skip, a.sr-only { display: none !important; }
+      body { background: #fff !important; }
+      .card { break-inside: avoid; box-shadow: none !important; }
+      table { font-size: 10px; }
+      .print-title { display: block !important; }
+    }
+    .print-title { display: none; }
+    #suivi table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+    #suivi th, #suivi td { border: 1px solid var(--color-line); padding: .35rem .5rem; text-align: center; }
+    #suivi th:first-child, #suivi td:first-child { text-align: left; }
+    #suivi th { background: var(--color-primary-50); color: var(--color-primary); }
+    #suivi .warn { background: #f6c9c0; font-weight: 700; }
+    #suivi .okc { background: #d5e8d9; }
+    .bar { height: .6rem; border-radius: 999px; background: var(--color-sand); overflow: hidden; }
+    .bar > i { display: block; height: 100%; background: var(--color-primary); }
+  </style>
+  <section class="bg-sand py-10 no-print">
+    <div class="container-r"><span class="eyebrow">Équipe · accès restreint</span><h1 class="mt-2 text-3xl font-bold">Suivi de l’enquête « De Kinshasa aux études à l’étranger »</h1></div>
+  </section>
+
+  <div class="container-r my-8">
+    <form id="login" class="card max-w-xl p-6 no-print">
+      <label class="text-sm font-semibold">Phrase d’accès de l’équipe
+        <input id="token" type="password" autocomplete="current-password" class="mt-1 w-full rounded-xl border border-line bg-white p-3 text-base font-normal" />
+      </label>
+      <p class="mt-2 text-xs text-muted">Cette phrase est définie par l’administrateur sur le serveur. Elle n’est jamais envoyée dans l’adresse de la page.</p>
+      <button class="btn btn-primary mt-4" type="submit">Ouvrir le tableau de suivi</button>
+      <p id="login-error" class="mt-3 hidden text-sm font-semibold text-secondary" role="alert"></p>
+    </form>
+
+    <div id="app" class="hidden">
+      <div class="no-print mb-6 flex flex-wrap gap-2">
+        <button class="btn btn-primary btn-small" data-dl="export_xlsx" data-name="enquete-hatua.xlsx">Télécharger le tableur Excel (.xlsx)</button>
+        <button class="btn btn-outline btn-small" data-dl="export_csv" data-name="enquete-reponses.csv">Réponses (CSV)</button>
+        <button class="btn btn-outline btn-small" id="print">Rapport PDF (Imprimer › Enregistrer en PDF)</button>
+        <button class="btn btn-outline btn-small" data-dl="contacts_csv" data-name="enquete-temoignages.csv">Contacts témoignages (CSV)</button>
+        <button class="btn btn-outline btn-small" id="refresh">Actualiser</button>
+        <button class="btn btn-outline btn-small" id="purge" hidden>Supprimer les réponses de test</button>
+      </div>
+      <h1 class="print-title mb-2 font-display text-2xl font-bold">HATUA Research &amp; Impact · Enquête « De Kinshasa aux études à l’étranger » · Suivi au <span id="print-date"></span></h1>
+      <p id="app-msg" class="mb-4 hidden rounded-xl bg-primary-50 p-3 text-sm font-semibold text-primary no-print"></p>
+      <div id="suivi" class="space-y-8"></div>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var API = '/api/enquete-admin.php';
+      var token = '';
+      var $ = function (id) { return document.getElementById(id); };
+      var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+      var pct = function (a, b) { return b ? Math.round(a * 100 / b) + ' %' : '0 %'; };
+      var ERR = { denied: 'Phrase incorrecte.', locked: 'Trop d’essais : réessayez dans une heure.', not_configured: 'L’accès n’est pas encore configuré sur le serveur (fichier admin.token manquant).', server: 'Erreur du serveur.' };
+
+      function call(action, blob) {
+        return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: token, action: action }) }).then(function (r) {
+          if (blob && r.ok) return r.blob();
+          return r.json().then(function (j) { if (!r.ok) { var e = new Error(j.error || 'server'); throw e; } return j; });
+        });
+      }
+      function table(head, rows, opts) {
+        opts = opts || {};
+        var h = '<table><thead><tr>' + head.map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody>';
+        rows.forEach(function (r) { h += '<tr>' + r.map(function (c, i) { var cls = ''; if (c && c.cls) { cls = ' class="' + c.cls + '"'; c = c.v; } return '<td' + cls + '>' + esc(c) + '</td>'; }).join('') + '</tr>'; });
+        return h + '</tbody></table>';
+      }
+      function cross(title, t, totalRow) {
+        var rows = Object.keys(t.rows).map(function (z) { var v = t.options.map(function (o) { return t.rows[z][o]; }); return [z].concat(v, [v.reduce(function (a, b) { return a + b; }, 0)]); });
+        var tot = ['Total'].concat(t.options.map(function (o, i) { return rows.reduce(function (a, r) { return a + r[i + 1]; }, 0); }));
+        tot.push(tot.slice(1).reduce(function (a, b) { return a + b; }, 0));
+        var share = ['Part'].concat(tot.slice(1).map(function (v) { return pct(v, tot[tot.length - 1]); }));
+        rows.push(tot, share);
+        return '<section class="card p-5"><h2 class="mb-3 font-display text-lg font-bold">' + esc(title) + '</h2><div class="overflow-x-auto">' + table(['Zone'].concat(t.options.map(function (o) { return o.split(' (')[0]; }), ['Total']), rows) + '</div></section>';
+      }
+      function render(s) {
+        $('print-date').textContent = new Date().toLocaleDateString('fr-FR');
+        $('purge').hidden = !(s.testRows > 0);
+        var out = '';
+        out += '<section class="card p-5"><h2 class="mb-3 font-display text-lg font-bold">Progression</h2><div class="grid gap-4 sm:grid-cols-4">'
+          + [['Réponses reçues', s.total + ' / ' + s.target], ['Avancement', pct(s.total, s.target)], ['7 derniers jours', s.last7], ['Témoignages proposés', s.testimonies]].map(function (x) { return '<div><p class="text-xs font-bold uppercase tracking-wide text-muted">' + x[0] + '</p><p class="font-display text-2xl font-bold text-primary">' + x[1] + '</p></div>'; }).join('')
+          + '</div><div class="bar mt-4"><i style="width:' + Math.min(100, s.total * 100 / s.target) + '%"></i></div></section>';
+        var zr = s.zones.map(function (z) {
+          var n = s.perZone[z], c = s.zoneTargets[z] || 0, part = s.total ? n / s.total : 0, alert = 'OK', cls = 'okc';
+          if (s.total < 30) { alert = '(trop tôt)'; cls = ''; } else if (part > 0.45) { alert = 'Zone trop dominante'; cls = 'warn'; } else if (c && n >= c) { alert = 'Cible atteinte : réorienter l’effort'; cls = ''; } else if (c && n / c < 0.3) { alert = 'En retard'; cls = 'warn'; }
+          return [z, c, n, pct(n, c), pct(n, s.total), { v: alert, cls: cls }];
+        });
+        out += '<section class="card p-5"><h2 class="mb-3 font-display text-lg font-bold">Par zone (aucune zone ne doit dominer)</h2><div class="overflow-x-auto">' + table(['Zone', 'Cible', 'Reçues', '% de la cible', 'Part du total', 'Alerte'], zr) + '</div></section>';
+        out += cross('Par zone et par genre (viser au moins 40 % de chaque côté)', s.genre);
+        var g = s.genre.rows, f = 0, m = 0; Object.keys(g).forEach(function (z) { f += g[z]['Une femme']; m += g[z]['Un homme']; });
+        if (s.total >= 30 && f + m > 0 && Math.min(f, m) / (f + m) < 0.4) out += '<p class="warn rounded-xl p-3 text-sm font-bold">Déséquilibre femmes / hommes : ciblez le genre sous-représenté.</p>';
+        out += cross('Par zone et par section suivie aux humanités', s.section);
+        out += cross('Par zone et par domaine d’études à l’étranger', s.domaine);
+        var wk = Object.keys(s.weeks); var cum = 0;
+        out += '<section class="card p-5"><h2 class="mb-3 font-display text-lg font-bold">Rythme par semaine</h2>' + (wk.length ? table(['Semaine', 'Reçues', 'Cumul'], wk.map(function (w) { cum += s.weeks[w]; return [w, s.weeks[w], cum]; })) : '<p class="text-sm text-muted">Aucune réponse pour le moment.</p>') + '</section>';
+        var src = Object.keys(s.sources);
+        out += '<section class="card p-5"><h2 class="mb-3 font-display text-lg font-bold">Réponses par ambassadeur / canal</h2>' + (src.length ? table(['Source', 'Réponses'], src.map(function (k) { return [k, s.sources[k]]; })) : '<p class="text-sm text-muted">Aucune réponse pour le moment.</p>') + '</section>';
+        out += '<section class="card p-5"><h2 class="mb-3 font-display text-lg font-bold">Répartition des réponses, question par question</h2>' + s.dist.map(function (q) {
+          var tot = Object.keys(q.counts).reduce(function (a, k) { return a + q.counts[k]; }, 0);
+          return '<h3 class="mt-4 text-sm font-bold">' + q.n + '. ' + esc(q.label) + '</h3>' + table(['Réponse', 'Nombre', 'Part des répondants'], Object.keys(q.counts).map(function (k) { return [k, q.counts[k], pct(q.counts[k], s.total)]; }));
+        }).join('') + '<p class="mt-3 text-xs text-muted">Pour les questions à choix multiples, le total dépasse 100 %. Ces chiffres sont des comptages bruts : ne rien publier avant vérification et fin de la collecte.</p></section>';
+        $('suivi').innerHTML = out;
+      }
+      function load() {
+        return call('stats').then(function (s) { $('login').classList.add('hidden'); $('app').classList.remove('hidden'); render(s); });
+      }
+      $('login').addEventListener('submit', function (e) {
+        e.preventDefault(); token = $('token').value; $('login-error').classList.add('hidden');
+        load().then(function () { try { sessionStorage.setItem('hatua-enq-admin', token); } catch (x) {} }).catch(function (er) { $('login-error').textContent = ERR[er.message] || 'Connexion impossible.'; $('login-error').classList.remove('hidden'); });
+      });
+      document.querySelectorAll('[data-dl]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          call(b.dataset.dl, true).then(function (blob) {
+            var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+            a.download = b.dataset.name.replace(/(\.\w+)$/, '-' + new Date().toISOString().slice(0, 10) + '$1'); document.body.appendChild(a); a.click(); a.remove();
+          }).catch(function (er) { alert(ERR[er.message] || 'Téléchargement impossible.'); });
+        });
+      });
+      $('print').addEventListener('click', function () { window.print(); });
+      $('refresh').addEventListener('click', function () { load(); });
+      $('purge').addEventListener('click', function () {
+        if (!confirm('Supprimer définitivement toutes les réponses dont la source est « test » ? Les vraies réponses ne sont pas touchées.')) return;
+        call('purge_test').then(function (j) { var m = $('app-msg'); m.textContent = j.deleted + ' réponse(s) de test supprimée(s).'; m.classList.remove('hidden'); load(); });
+      });
+      try { var t = sessionStorage.getItem('hatua-enq-admin'); if (t) { token = t; load().catch(function () { token = ''; }); } } catch (x) {}
+    })();
+  </script>
+</BaseLayout>
