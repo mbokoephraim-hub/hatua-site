@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ResearchCard from '../components/ResearchCard.astro';
 import Icon from '../components/Icon.astro';
+import Landscape from '../components/Landscape.astro';
 import { KIND_INFO, getRecherches, type Kind } from '../utils/recherches';
 
 const all = await getRecherches();
@@ -19,15 +20,15 @@ const pillars = [
 <BaseLayout current="accueil">
   {featured && (
     <section class="relative overflow-hidden bg-secondary text-white" aria-labelledby="enquete-une">
-      <div class="absolute -right-20 -top-24 h-80 w-80 rounded-full bg-white/5" aria-hidden="true"></div>
-      <div class="container-r relative grid items-center gap-8 py-12 md:py-16 lg:grid-cols-[1fr_auto]">
+      <Landscape />
+      <div class="container-r relative z-10 grid items-center gap-8 py-16 md:py-24 lg:grid-cols-[1fr_auto]">
         <div>
-          <span class="chip chip-live">Enquête en cours</span>
-          <h1 id="enquete-une" class="mt-4 max-w-3xl text-4xl font-bold leading-[1.1] !text-white sm:text-5xl">{featured.data.title}</h1>
-          <p class="mt-4 max-w-2xl text-lg leading-relaxed text-white/90">Tu as fait tes humanités à Kinshasa et tu étudies, ou as étudié, hors de RDC ? Ta voix aidera les élèves qui partiront après toi.</p>
-          {featured.data.highlights.length > 0 && <ul class="mt-5 flex flex-wrap gap-2">{featured.data.highlights.map((h) => <li class="chip chip-miel">{h}</li>)}</ul>}
+          <span class="chip chip-live rise rise-1">Enquête en cours</span>
+          <h1 id="enquete-une" class="hero-text rise rise-2 mt-4 max-w-3xl text-4xl font-bold leading-[1.1] !text-white sm:text-5xl">{featured.data.title}</h1>
+          <p class="hero-text rise rise-3 mt-4 max-w-2xl text-lg leading-relaxed text-white">Tu as fait tes humanités à Kinshasa et tu étudies, ou as étudié, hors de RDC ? Ta voix aidera les élèves qui partiront après toi.</p>
+          {featured.data.highlights.length > 0 && <ul class="mt-5 flex flex-wrap gap-2">{featured.data.highlights.map((h, i) => <li class="chip chip-miel chip-pop" style={`animation-delay:${0.6 + i * 0.12}s`}>{h}</li>)}</ul>}
         </div>
-        <div class="flex flex-col items-start gap-3 lg:items-center">
+        <div class="rise rise-4 flex flex-col items-start gap-3 lg:items-center">
           <a href={featured.data.externalUrl} class="btn btn-light cta-xl">{featured.data.externalLabel ?? 'Participer'} <Icon name="arrow" size={22} /></a>
           <a href={`/r/${featured.id}/`} class="text-sm font-semibold text-white/85 underline underline-offset-4 hover:text-white">En savoir plus sur l’enquête</a>
         </div>
@@ -56,7 +57,7 @@ const pillars = [
 
   <section class="container-r relative z-10 -mt-8 grid gap-4 md:grid-cols-3">
     {pillars.map((p) => (
-      <div class="card p-6 shadow-sm">
+      <div class="card p-6 shadow-sm" data-reveal style={`--d:${pillars.indexOf(p) * 0.12}s`}>
         <span class="grid h-12 w-12 place-items-center rounded-2xl bg-primary-50 text-primary"><Icon name={p.icon} size={24} /></span>
         <h2 class="mt-4 text-xl font-bold">{p.title}</h2>
         <p class="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>

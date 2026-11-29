@@ -1,0 +1,106 @@
+---
+/**
+ * Paysage animé en SVG (aucune image à charger) : soleil qui respire, nuages et collines qui dérivent,
+ * fleuve qui scintille, baobabs qui se balancent, oiseaux. Couleurs de la charte HATUA.
+ * À placer dans un conteneur « relative overflow-hidden » ; le texte se met au-dessus (relative z-10).
+ * Les animations s'arrêtent si la personne a demandé de réduire les mouvements.
+ */
+---
+<div class="landscape" aria-hidden="true">
+  <svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="ls-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#43120f" />
+        <stop offset=".45" stop-color="#8a2e25" />
+        <stop offset=".78" stop-color="#e07a62" />
+        <stop offset="1" stop-color="#f3d3a0" />
+      </linearGradient>
+      <radialGradient id="ls-glow" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#fff1c9" stop-opacity=".95" />
+        <stop offset=".35" stop-color="#f7c27a" stop-opacity=".5" />
+        <stop offset="1" stop-color="#f3d3a0" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="ls-river" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f8cf8c" />
+        <stop offset="1" stop-color="#c2603f" />
+      </linearGradient>
+      <linearGradient id="ls-fade" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#2a0e0b" stop-opacity=".55" />
+        <stop offset=".6" stop-color="#2a0e0b" stop-opacity="0" />
+      </linearGradient>
+      <g id="ls-baobab">
+        <path d="M-17 0 C-13 -46 -34 -78 -28 -128 L28 -128 C34 -78 13 -46 17 0 Z" />
+        <path d="M-22 -122 C-70 -150 -104 -150 -130 -186 M-8 -126 C-30 -176 -58 -196 -62 -232 M10 -126 C22 -178 60 -192 72 -236 M24 -122 C70 -146 110 -144 134 -178" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" />
+        <g>
+          <ellipse cx="-132" cy="-190" rx="34" ry="18" /><ellipse cx="-64" cy="-238" rx="38" ry="19" />
+          <ellipse cx="74" cy="-242" rx="40" ry="19" /><ellipse cx="136" cy="-182" rx="34" ry="17" /><ellipse cx="4" cy="-212" rx="46" ry="20" />
+        </g>
+      </g>
+    </defs>
+
+    <rect width="1440" height="640" fill="url(#ls-sky)" />
+    <g class="ls-sun"><circle cx="1010" cy="400" r="260" fill="url(#ls-glow)" /><circle cx="1010" cy="400" r="70" fill="#fff1c9" /></g>
+
+    <g class="ls-cloud ls-c1" fill="#fff" opacity=".16"><ellipse cx="260" cy="150" rx="120" ry="20" /><ellipse cx="330" cy="136" rx="80" ry="18" /></g>
+    <g class="ls-cloud ls-c2" fill="#fff" opacity=".13"><ellipse cx="820" cy="96" rx="140" ry="18" /><ellipse cx="900" cy="84" rx="90" ry="15" /></g>
+    <g class="ls-cloud ls-c3" fill="#fff" opacity=".18"><ellipse cx="1220" cy="190" rx="110" ry="16" /><ellipse cx="1280" cy="178" rx="70" ry="13" /></g>
+
+    <g class="ls-birds" fill="none" stroke="#2a0e0b" stroke-width="2.4" stroke-linecap="round">
+      <path class="ls-b ls-b1" d="M0 0 q9 -9 18 0 q9 -9 18 0" />
+      <path class="ls-b ls-b2" d="M0 0 q7 -7 14 0 q7 -7 14 0" />
+      <path class="ls-b ls-b3" d="M0 0 q6 -6 12 0 q6 -6 12 0" />
+    </g>
+
+    <g class="ls-far"><path d="M-60 430 C80 360 180 380 300 410 C430 330 540 360 660 400 C780 340 900 350 1020 396 C1140 350 1280 362 1500 420 L1500 520 L-60 520 Z" fill="#8a3a2c" opacity=".75" /></g>
+    <g class="ls-mid"><path d="M-80 470 C60 420 200 430 330 460 C470 410 600 430 720 462 C860 418 1000 430 1130 462 C1260 428 1380 436 1520 470 L1520 560 L-80 560 Z" fill="#4f6b50" /></g>
+
+    <g class="ls-riverband">
+      <path d="M-40 520 C200 500 420 540 700 520 C980 500 1200 540 1480 516 L1480 600 L-40 600 Z" fill="url(#ls-river)" />
+      <g stroke="#fff1c9" stroke-linecap="round" fill="none" opacity=".75">
+        <path class="ls-glint g1" d="M900 540 h90" stroke-width="3" /><path class="ls-glint g2" d="M1010 556 h130" stroke-width="3" />
+        <path class="ls-glint g3" d="M860 572 h60" stroke-width="2.5" /><path class="ls-glint g4" d="M1090 530 h60" stroke-width="2.5" />
+        <path class="ls-glint g5" d="M520 548 h70" stroke-width="2" /><path class="ls-glint g6" d="M300 536 h60" stroke-width="2" />
+      </g>
+    </g>
+
+    <g class="ls-near"><path d="M-40 580 C140 540 300 556 470 584 C640 548 820 556 980 586 C1140 552 1300 560 1480 590 L1480 660 L-40 660 Z" fill="#2e4b3c" /></g>
+    <g class="ls-tree ls-t1" fill="#1b2e24" color="#1b2e24" transform="translate(190 600) scale(.95)"><use href="#ls-baobab" /></g>
+    <g class="ls-tree ls-t2" fill="#142419" color="#142419" transform="translate(1260 612) scale(1.3)"><use href="#ls-baobab" /></g>
+    <g class="ls-tree ls-t3" fill="#24402f" color="#24402f" transform="translate(690 568) scale(.5)"><use href="#ls-baobab" /></g>
+    <path d="M-40 610 C200 590 420 622 700 604 C980 588 1200 622 1480 604 L1480 660 L-40 660 Z" fill="#142419" />
+    <rect width="1440" height="640" fill="url(#ls-fade)" />
+  </svg>
+</div>
+
+<style>
+  .landscape { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .landscape svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; }
+  .ls-sun { transform-origin: 1010px 400px; animation: ls-breathe 7s ease-in-out infinite; }
+  @keyframes ls-breathe { 50% { transform: translateY(-10px) scale(1.04); } }
+  .ls-cloud { animation: ls-drift 48s linear infinite alternate; }
+  .ls-c2 { animation-duration: 64s; animation-direction: alternate-reverse; }
+  .ls-c3 { animation-duration: 56s; }
+  @keyframes ls-drift { from { transform: translateX(-70px); } to { transform: translateX(90px); } }
+  .ls-far { animation: ls-pan 40s ease-in-out infinite alternate; }
+  .ls-mid { animation: ls-pan 30s ease-in-out infinite alternate-reverse; }
+  .ls-near { animation: ls-pan 22s ease-in-out infinite alternate; }
+  @keyframes ls-pan { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+  .ls-glint { animation: ls-shine 3.2s ease-in-out infinite; }
+  .ls-glint.g2 { animation-delay: .5s; } .ls-glint.g3 { animation-delay: 1.1s; } .ls-glint.g4 { animation-delay: 1.7s; }
+  .ls-glint.g5 { animation-delay: 2.2s; } .ls-glint.g6 { animation-delay: 2.7s; }
+  @keyframes ls-shine { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+  .ls-tree { transform-box: fill-box; transform-origin: 50% 100%; animation: ls-sway 6s ease-in-out infinite alternate; }
+  .ls-t2 { animation-duration: 7.5s; animation-delay: -2s; } .ls-t3 { animation-duration: 5s; animation-delay: -1s; }
+  @keyframes ls-sway { from { rotate: -0.8deg; } to { rotate: 0.8deg; } }
+  .ls-b { offset-rotate: 0deg; animation: ls-fly 26s linear infinite; }
+  .ls-b2 { animation-duration: 32s; animation-delay: -9s; } .ls-b3 { animation-duration: 38s; animation-delay: -18s; }
+  .ls-b1 { transform: translate(-60px, 160px); }
+  @keyframes ls-fly {
+    0%   { transform: translate(-80px, 230px); }
+    50%  { transform: translate(720px, 150px); }
+    100% { transform: translate(1520px, 210px); }
+  }
+  /* Sur téléphone, le texte est plus bas : on assombrit le bas du paysage pour garder un bon contraste */
+  @media (max-width: 767px) { .landscape::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(42 14 11 / .78), rgb(42 14 11 / .25) 55%, transparent); } }
+  @media (prefers-reduced-motion: reduce) { .landscape * { animation: none !important; } }
+</style>

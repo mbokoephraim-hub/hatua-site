@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import ResearchCard from '../../components/ResearchCard.astro';
+import Landscape from '../../components/Landscape.astro';
 import { KIND_INFO, STATUS_LABEL, citation, fileExt, fileSize, formatDate, getRecherches } from '../../utils/recherches';
 
 export async function getStaticPaths() {
@@ -35,23 +36,24 @@ const ld = {
 ---
 <BaseLayout title={d.title} description={d.summary} image={d.image ?? '/og-image.png'} type="article" current={d.kind === 'campagne' ? 'campagnes' : d.kind === 'donnees' ? 'donnees' : 'bibliotheque'}>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <section class="bg-sand py-10 md:py-14">
-    <div class="container-r">
-      <a href={d.kind === 'campagne' ? '/campagnes/' : d.kind === 'donnees' ? '/donnees/' : '/bibliotheque/'} class="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline"><Icon name="back" size={16} /> {d.kind === 'campagne' ? 'Campagnes' : d.kind === 'donnees' ? 'Données' : 'Bibliothèque'}</a>
+  <section class:list={['relative overflow-hidden', action ? 'bg-secondary py-16 text-white md:py-24' : 'bg-sand py-10 md:py-14']}>
+    {action && <Landscape />}
+    <div class:list={['container-r', action && 'relative z-10']}>
+      <a href={d.kind === 'campagne' ? '/campagnes/' : d.kind === 'donnees' ? '/donnees/' : '/bibliotheque/'} class:list={['inline-flex items-center gap-2 text-sm font-bold hover:underline', action ? 'text-accent' : 'text-primary']}><Icon name="back" size={16} /> {d.kind === 'campagne' ? 'Campagnes' : d.kind === 'donnees' ? 'Données' : 'Bibliothèque'}</a>
       <div class="mt-4 flex flex-wrap items-center gap-2">
         <span class="chip chip-terre">{k.label}</span>
         {d.status && <span class:list={['chip', d.status === 'en-cours' ? 'chip-live' : '']}>{STATUS_LABEL[d.status]}</span>}
         {d.tags.map((t) => <span class="chip">#{t}</span>)}
       </div>
-      <h1 class="mt-4 max-w-4xl text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">{d.title}</h1>
-      <p class="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{d.summary}</p>
+      <h1 class:list={['mt-4 max-w-4xl text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl', action && 'hero-text rise rise-2 !text-white']}>{d.title}</h1>
+      <p class:list={['mt-4 max-w-3xl text-lg leading-relaxed', action ? 'hero-text rise rise-3 text-white' : 'text-muted']}>{d.summary}</p>
       {action && (
-        <div class="mt-7">
-          <a href={action.href} class="btn btn-terre cta-xl">{action.label} <Icon name="arrow" size={22} /></a>
-          {d.highlights.length > 0 && <ul class="mt-4 flex flex-wrap gap-2" aria-label="En bref">{d.highlights.map((h) => <li class="chip chip-baobab">{h}</li>)}</ul>}
+        <div class="rise rise-4 mt-7">
+          <a href={action.href} class="btn btn-light cta-xl">{action.label} <Icon name="arrow" size={22} /></a>
+          {d.highlights.length > 0 && <ul class="mt-4 flex flex-wrap gap-2" aria-label="En bref">{d.highlights.map((h) => <li class="chip chip-miel">{h}</li>)}</ul>}
         </div>
       )}
-      <p class="mt-5 text-sm font-semibold text-muted">Par {d.authors.join(', ')} · {formatDate(d.date)}</p>
+      <p class:list={['mt-5 text-sm font-semibold', action ? 'text-white/85' : 'text-muted']}>Par {d.authors.join(', ')} · {formatDate(d.date)}</p>
     </div>
   </section>
 
