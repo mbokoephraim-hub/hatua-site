@@ -17,13 +17,11 @@ for (const q of ENQUETE.questions) {
   cols.push({ key: `Q${q.n}`, header: `Q${q.n} ${q.short}`, q: q.n });
   if (q.followUp) cols.push({ key: q.followUp.name, header: `Q${q.n}b ${q.followUp.short}` });
 }
-cols.push({ key: 'temoignage', header: 'Accepte de témoigner' });
 writeFileSync(new URL('./_colonnes.json', import.meta.url), JSON.stringify({ cols, ZONES, CIBLES_ZONE, CIBLE_TOTALE, questions: ENQUETE.questions.map(({ n, short, options, label }) => ({ n, short, options, label })) }, null, 2));
 
 // Questionnaire officiel pour la validation côté serveur (module PHP)
 const specPhp = {
   target: CIBLE_TOTALE, zones: ZONES, zoneTargets: CIBLES_ZONE,
-  testimony: { options: ENQUETE.testimony.options },
   questions: ENQUETE.questions.map((q) => ({ n: q.n, short: q.short, label: q.label, type: q.type, options: q.options ?? [], max: q.max, other: q.other, exclusive: q.exclusive, optional: q.optional, followUp: q.followUp && { when: q.followUp.when, name: q.followUp.name, short: q.followUp.short } })),
 };
 writeFileSync(new URL('../public/api/enquete-spec.json', import.meta.url), JSON.stringify(specPhp));
@@ -37,8 +35,7 @@ const gs = `/**
  *
  * Mode d'emploi : operations/00-LISEZ-MOI.md, étape 2.
  * Ce script reçoit chaque questionnaire envoyé depuis la page /enquete/, l'ajoute au tableur
- * (onglet « Réponses »), enregistre les contacts de témoignage à part (onglet « Témoignages »)
- * et envoie un e-mail de notification à l'équipe.
+ * (onglet « Réponses ») et envoie un e-mail de notification à l'équipe.
  */
 
 // === À MODIFIER : adresses qui recevront les notifications (séparées par des virgules) ===
@@ -55,7 +52,6 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     var data = JSON.parse((e.parameter && e.parameter.payload) || '{}');
-    if (data.kind === 'contact') return enregistrerContact_(data);
     if (data.kind !== 'reponse') return ok_('ignore');
     return enregistrerReponse_(data);
   } catch (err) {
@@ -82,15 +78,6 @@ function enregistrerReponse_(d) {
     var n = sh.getLastRow() - 1;
     var corps = ENTETES.map(function (h, i) { return h + ' : ' + ligne[i]; }).join('\\n');
     MailApp.sendEmail(DESTINATAIRES, 'Enquête HATUA · nouvelle réponse n° ' + n, 'Réponse n° ' + n + ' reçue.\\n\\n' + corps);
-  }
-  return ok_('ok');
-}
-
-function enregistrerContact_(d) {
-  var sh = feuille_('Témoignages', ['Date', 'Choix', 'Contact (conservé séparément des réponses)']);
-  sh.appendRow([Utilities.formatDate(new Date(), 'Europe/Paris', 'yyyy-MM-dd'), clean_(d.temoignage), clean_(d.contact)]);
-  if (DESTINATAIRES.indexOf('EXEMPLE.COM') < 0) {
-    MailApp.sendEmail(DESTINATAIRES, 'Enquête HATUA · un jeune propose de témoigner', 'Choix : ' + clean_(d.temoignage) + '\\nContact : ' + clean_(d.contact));
   }
   return ok_('ok');
 }
@@ -122,7 +109,6 @@ function feuille_(nom, entetes) {
   var sh = ss.getSheetByName(nom);
   if (!sh) { sh = ss.insertSheet(nom); }
   if (sh.getLastRow() === 0) { sh.appendRow(entetes); sh.setFrozenRows(1); sh.getRange(1, 1, 1, entetes.length).setFontWeight('bold'); }
-  if (nom === 'Témoignages') sh.getRange('C:C').setNumberFormat('@'); // contacts en texte (numéros avec +)
   return sh;
 }
 function clean_(v) { return String(v == null ? '' : v).replace(/^(=|@|[+\\-](?![\\d\\s]))/, "'$1").slice(0, 2000); }

@@ -39,7 +39,6 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         <button class="btn btn-primary btn-small" data-dl="export_xlsx" data-name="enquete-hatua.xlsx">Télécharger le tableur Excel (.xlsx)</button>
         <button class="btn btn-outline btn-small" data-dl="export_csv" data-name="enquete-reponses.csv">Réponses (CSV)</button>
         <button class="btn btn-outline btn-small" id="print">Rapport PDF (Imprimer › Enregistrer en PDF)</button>
-        <button class="btn btn-outline btn-small" data-dl="contacts_csv" data-name="enquete-temoignages.csv">Contacts témoignages (CSV)</button>
         <button class="btn btn-outline btn-small" id="refresh">Actualiser</button>
         <button class="btn btn-outline btn-small" id="purge" hidden>Supprimer les réponses de test</button>
       </div>
@@ -82,8 +81,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         $('print-date').textContent = new Date().toLocaleDateString('fr-FR');
         $('purge').hidden = !(s.testRows > 0);
         var out = '';
-        out += '<section class="card p-5"><h2 class="mb-3 font-display text-lg font-bold">Progression</h2><div class="grid gap-4 sm:grid-cols-4">'
-          + [['Réponses reçues', s.total + ' / ' + s.target], ['Avancement', pct(s.total, s.target)], ['7 derniers jours', s.last7], ['Témoignages proposés', s.testimonies]].map(function (x) { return '<div><p class="text-xs font-bold uppercase tracking-wide text-muted">' + x[0] + '</p><p class="font-display text-2xl font-bold text-primary">' + x[1] + '</p></div>'; }).join('')
+        out += '<section class="card p-5"><h2 class="mb-3 font-display text-lg font-bold">Progression</h2><div class="grid gap-4 sm:grid-cols-3">'
+          + [['Réponses reçues', s.total + ' / ' + s.target], ['Avancement', pct(s.total, s.target)], ['7 derniers jours', s.last7]].map(function (x) { return '<div><p class="text-xs font-bold uppercase tracking-wide text-muted">' + x[0] + '</p><p class="font-display text-2xl font-bold text-primary">' + x[1] + '</p></div>'; }).join('')
           + '</div><div class="bar mt-4"><i style="width:' + Math.min(100, s.total * 100 / s.target) + '%"></i></div></section>';
         var zr = s.zones.map(function (z) {
           var n = s.perZone[z], c = s.zoneTargets[z] || 0, part = s.total ? n / s.total : 0, alert = 'OK', cls = 'okc';

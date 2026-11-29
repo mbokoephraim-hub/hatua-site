@@ -1,10 +1,8 @@
 <?php
 /**
  * Réception des réponses à l'enquête « De Kinshasa aux études à l'étranger ».
- *   POST /api/enquete.php  {"kind":"reponse", "source":"fr-01", "elapsed":123456, "website":"", "Q1":"…", …, "temoignage":"…"}
- *   POST /api/enquete.php  {"kind":"contact", "temoignage":"Oui, en vidéo", "contact":"…"}
+ *   POST /api/enquete.php  {"kind":"reponse", "source":"fr-01", "elapsed":123456, "website":"", "Q1":"…", …}
  * Les réponses sont validées contre le questionnaire officiel (enquete-spec.json) : une valeur inconnue est refusée.
- * Le contact de témoignage est rangé dans une table à part, sans lien avec les réponses.
  */
 
 declare(strict_types=1);
@@ -25,23 +23,6 @@ try {
     $source = substr(preg_replace('/[^a-zA-Z0-9_-]/', '', (string) ($d['source'] ?? '')) ?? '', 0, 40);
     $isTest = $source === 'test';
     $kind = $d['kind'] ?? '';
-    $testimonyOptions = $spec['testimony']['options'];
-
-    if ($kind === 'contact') {
-        $choice = (string) ($d['temoignage'] ?? '');
-        $contact = clean_text($d['contact'] ?? '', 120);
-        if (!in_array($choice, $testimonyOptions, true) || $choice === end($testimonyOptions) || $contact === '') {
-            fail('contact');
-        }
-        if (!$isTest && !throttle($pdo, 'contact', 5)) {
-            fail('throttle', [], 429);
-        }
-        if ($isTest) {
-            json_out(['ok' => true]); // les contacts de test ne sont pas enregistrés
-        }
-        $pdo->prepare('INSERT INTO contacts (day, choice, contact) VALUES (?, ?, ?)')->execute([gmdate('Y-m-d'), $choice, $contact]);
-        json_out(['ok' => true]);
-    }
 
     if ($kind !== 'reponse') {
         fail('kind', [], 400);
@@ -102,15 +83,11 @@ try {
             $clean[$f['name']] = $parts === [$f['when']] ? clean_text($d[$f['name']] ?? '', 80) : '';
         }
     }
-    $testimony = (string) ($d['temoignage'] ?? '');
-    if ($testimony !== '' && !in_array($testimony, $testimonyOptions, true)) {
-        fail('invalide', ['q' => 'temoignage']);
-    }
 
     $country = explode(' : ', $clean['Q3'])[0];
     $day = gmdate('Y-m-d');
     $pdo->prepare('INSERT INTO responses (day, week, zone, source, testimony, data) VALUES (?, ?, ?, ?, ?, ?)')
-        ->execute([$day, week_of($day), zone_of($country), $source, $testimony, json_encode($clean, JSON_UNESCAPED_UNICODE)]);
+        ->execute([$day, week_of($day), zone_of($country), $source, '', json_encode($clean, JSON_UNESCAPED_UNICODE)]);
     $id = (int) $pdo->lastInsertId();
 
     // E-mail de notification (facultatif : fichier notify.txt dans enquete-data/)

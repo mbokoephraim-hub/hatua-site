@@ -51,7 +51,6 @@ export const ENQUETE = {
     { n: 29, s: 'H', label: 'Si c’était à refaire, que choisirais-tu ?', type: 'radio', short: 'Si c’était à refaire', options: ['Le même pays et la même filière', 'Le même pays, une autre filière', 'Un autre pays', 'Étudier en RDC', 'Je ne sais pas'] },
     { n: 30, s: 'H', label: 'Ce que tu aurais voulu savoir ou apprendre à Kinshasa avant de partir, et le conseil que tu donnerais à un élève de 6e qui pense partir :', type: 'text', short: 'Conseil libre', optional: true },
   ],
-  testimony: { label: 'Accepterais-tu de témoigner ?', note: 'Nous recherchons des jeunes pour raconter leur parcours en moins d’une minute, en vidéo ou en audio. Ta participation est libre.', options: ['Oui, en vidéo', 'Oui, en audio seulement', 'Non, merci'], contactLabel: 'Ton contact (WhatsApp ou e-mail), conservé séparément de tes réponses' },
 };
 
 /** Regroupement des pays en zones de suivi. */

@@ -33,15 +33,11 @@ function db(): PDO
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     ]);
     $pdo->exec('PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 3000;');
-    // Réponses : date au jour près seulement (pas d'heure), pour ne pas pouvoir les relier aux contacts
+    // Réponses : date au jour près seulement (pas d'heure)
     $pdo->exec('CREATE TABLE IF NOT EXISTS responses (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         day TEXT NOT NULL, week TEXT NOT NULL, zone TEXT NOT NULL, source TEXT NOT NULL DEFAULT \'\',
         testimony TEXT NOT NULL DEFAULT \'\', data TEXT NOT NULL
-    )');
-    $pdo->exec('CREATE TABLE IF NOT EXISTS contacts (
-        id INTEGER PRIMARY KEY AUTOINCREMENT, day TEXT NOT NULL, choice TEXT NOT NULL, contact TEXT NOT NULL,
-        status TEXT NOT NULL DEFAULT \'a-contacter\'
     )');
     $pdo->exec('CREATE TABLE IF NOT EXISTS throttle (fp TEXT NOT NULL, k TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (fp, k, day))');
     $pdo->exec('CREATE TABLE IF NOT EXISTS auth_fail (fp TEXT NOT NULL, ts INTEGER NOT NULL)');

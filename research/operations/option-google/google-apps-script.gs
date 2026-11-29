@@ -4,8 +4,7 @@
  *
  * Mode d'emploi : operations/00-LISEZ-MOI.md, étape 2.
  * Ce script reçoit chaque questionnaire envoyé depuis la page /enquete/, l'ajoute au tableur
- * (onglet « Réponses »), enregistre les contacts de témoignage à part (onglet « Témoignages »)
- * et envoie un e-mail de notification à l'équipe.
+ * (onglet « Réponses ») et envoie un e-mail de notification à l'équipe.
  */
 
 // === À MODIFIER : adresses qui recevront les notifications (séparées par des virgules) ===
@@ -13,8 +12,8 @@ var DESTINATAIRES = 'ADRESSE@EXEMPLE.COM';
 // true = un e-mail par réponse reçue · false = seulement le résumé hebdomadaire
 var EMAIL_PAR_REPONSE = true;
 
-var COLONNES = ["date","semaine","zone","source","Q1","Q2","Q3","Q4","Q5","Q6","Q7","Q8","Q9","Q10","Q11","Q12","Q13","Q14","Q15","Q16","Q17","Q18","Q19","Q19b","Q20","Q21","Q22","Q23","Q24","Q25","Q26","Q27","Q28","Q29","Q30","temoignage"];
-var ENTETES = ["Date","Semaine","Zone","Source (ambassadeur / canal)","Q1 Genre","Q2 Âge","Q3 Pays","Q4 Année de départ","Q5 Situation","Q6 Niveau d’études","Q7 Type d’école","Q8 Section humanités","Q9 Examen d’État","Q10 Accompagnement orientation","Q11 Raisons du départ","Q12 Influences","Q13 Domaine d’études","Q14 Lien domaine/section","Q15 Niveau d’information","Q16 Niveau suffisant","Q17 Matières à écart","Q18 Méthodes difficiles","Q19 Langue obstacle","Q19b Langue des cours","Q20 Difficultés 1re année","Q21 Ressenti psychologique","Q22 Soutien","Q23 Délai d’adaptation","Q24 Parcours","Q25 Raison réorientation/abandon","Q26 Stage","Q27 Situation professionnelle","Q28 Obstacles emploi","Q29 Si c’était à refaire","Q30 Conseil libre","Accepte de témoigner"];
+var COLONNES = ["date","semaine","zone","source","Q1","Q2","Q3","Q4","Q5","Q6","Q7","Q8","Q9","Q10","Q11","Q12","Q13","Q14","Q15","Q16","Q17","Q18","Q19","Q19b","Q20","Q21","Q22","Q23","Q24","Q25","Q26","Q27","Q28","Q29","Q30"];
+var ENTETES = ["Date","Semaine","Zone","Source (ambassadeur / canal)","Q1 Genre","Q2 Âge","Q3 Pays","Q4 Année de départ","Q5 Situation","Q6 Niveau d’études","Q7 Type d’école","Q8 Section humanités","Q9 Examen d’État","Q10 Accompagnement orientation","Q11 Raisons du départ","Q12 Influences","Q13 Domaine d’études","Q14 Lien domaine/section","Q15 Niveau d’information","Q16 Niveau suffisant","Q17 Matières à écart","Q18 Méthodes difficiles","Q19 Langue obstacle","Q19b Langue des cours","Q20 Difficultés 1re année","Q21 Ressenti psychologique","Q22 Soutien","Q23 Délai d’adaptation","Q24 Parcours","Q25 Raison réorientation/abandon","Q26 Stage","Q27 Situation professionnelle","Q28 Obstacles emploi","Q29 Si c’était à refaire","Q30 Conseil libre"];
 var ZONES = {
   "France": "Europe",
   "Belgique": "Europe",
@@ -35,7 +34,6 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     var data = JSON.parse((e.parameter && e.parameter.payload) || '{}');
-    if (data.kind === 'contact') return enregistrerContact_(data);
     if (data.kind !== 'reponse') return ok_('ignore');
     return enregistrerReponse_(data);
   } catch (err) {
@@ -62,15 +60,6 @@ function enregistrerReponse_(d) {
     var n = sh.getLastRow() - 1;
     var corps = ENTETES.map(function (h, i) { return h + ' : ' + ligne[i]; }).join('\n');
     MailApp.sendEmail(DESTINATAIRES, 'Enquête HATUA · nouvelle réponse n° ' + n, 'Réponse n° ' + n + ' reçue.\n\n' + corps);
-  }
-  return ok_('ok');
-}
-
-function enregistrerContact_(d) {
-  var sh = feuille_('Témoignages', ['Date', 'Choix', 'Contact (conservé séparément des réponses)']);
-  sh.appendRow([Utilities.formatDate(new Date(), 'Europe/Paris', 'yyyy-MM-dd'), clean_(d.temoignage), clean_(d.contact)]);
-  if (DESTINATAIRES.indexOf('EXEMPLE.COM') < 0) {
-    MailApp.sendEmail(DESTINATAIRES, 'Enquête HATUA · un jeune propose de témoigner', 'Choix : ' + clean_(d.temoignage) + '\nContact : ' + clean_(d.contact));
   }
   return ok_('ok');
 }
@@ -102,7 +91,6 @@ function feuille_(nom, entetes) {
   var sh = ss.getSheetByName(nom);
   if (!sh) { sh = ss.insertSheet(nom); }
   if (sh.getLastRow() === 0) { sh.appendRow(entetes); sh.setFrozenRows(1); sh.getRange(1, 1, 1, entetes.length).setFontWeight('bold'); }
-  if (nom === 'Témoignages') sh.getRange('C:C').setNumberFormat('@'); // contacts en texte (numéros avec +)
   return sh;
 }
 function clean_(v) { return String(v == null ? '' : v).replace(/^(=|@|[+\-](?![\d\s]))/, "'$1").slice(0, 2000); }

@@ -12,14 +12,14 @@ Les réponses sont reçues **par le site lui-même** (module PHP, comme le modul
 | Variante Google (si un jour utile) | `option-google/` |
 
 ## Où vont les données ?
-Dans un fichier privé `enquete.sqlite`, rangé **hors du dossier public**, à côté du site : dossier `enquete-data/` (créé automatiquement, au même niveau que `public_html` du sous-domaine). Aucune adresse IP n'est conservée. Les contacts de témoignage sont dans une table à part, sans lien avec les réponses (les réponses sont datées au jour près seulement).
+Dans un fichier privé `enquete.sqlite`, rangé **hors du dossier public**, à côté du site : dossier `enquete-data/` (créé automatiquement, au même niveau que `public_html` du sous-domaine). Aucune adresse IP n'est conservée. Les réponses sont datées au jour près seulement.
 
 ## Ce que le tableau de suivi te donne
 - progression (reçues / 300, 7 derniers jours), rythme par semaine ;
 - tableaux **zone × genre**, **zone × section aux humanités**, **zone × domaine d'études**, avec alertes (zone trop dominante, en retard, déséquilibre femmes / hommes) ;
 - réponses par ambassadeur / canal ;
 - répartition de chaque question ;
-- **Télécharger le tableur Excel** (onglets *Suivi* et *Réponses*), **CSV**, **contacts de témoignage** (à part) ;
+- **Télécharger le tableur Excel** (onglets *Suivi* et *Réponses*), **CSV** ;
 - **Rapport PDF** : bouton « Imprimer › Enregistrer en PDF » du navigateur (mise en page prévue pour l'impression).
 
 ## Mise en route (une seule fois, 10 minutes, avec le Gestionnaire de fichiers d'Hostinger)
@@ -34,7 +34,7 @@ Dans un fichier privé `enquete.sqlite`, rangé **hors du dossier public**, à c
 
 ## Tester avant d'annoncer (obligatoire)
 
-1. Ouvrez `https://research.hatuafoundation.org/enquete/?s=test` **sur un téléphone** : bandeau « MODE TEST ». Remplissez et envoyez un questionnaire. Refaites-le avec « Oui, en vidéo » + un contact (les contacts de test ne sont pas enregistrés).
+1. Ouvrez `https://research.hatuafoundation.org/enquete/?s=test` **sur un téléphone** : bandeau « MODE TEST ». Remplissez et envoyez un questionnaire.
 2. Ouvrez `/enquete/admin/`, entrez votre phrase : vos réponses de test apparaissent, avec la source `test`. Téléchargez l'Excel et le CSV pour vérifier.
 3. Cliquez sur **« Supprimer les réponses de test »** (le bouton n'efface que la source `test`).
 4. Faites ensuite un **pilote de 10 à 15 jeunes** de confiance : durée réelle, questions mal comprises.
@@ -59,7 +59,7 @@ Le code de l'application ÉCHOS n'est pas dans ce dépôt : je ne peux pas la mo
 | Juin 2027 | Nettoyage, analyse, article, infographies, restitution |
 
 ## Règles à ne pas oublier
-- **Anonymat** : n'ajoutez jamais de champ nom, école ou e-mail dans le questionnaire. Les contacts de témoignage restent séparés.
+- **Anonymat** : n'ajoutez jamais de champ nom, école ou e-mail dans le questionnaire.
 - **Sauvegarde** : téléchargez l'Excel chaque semaine et gardez-le dans un endroit privé : c'est votre sauvegarde. Le fichier `enquete-data/enquete.sqlite` fait partie des sauvegardes Hostinger de l'hébergement ; vérifiez qu'elles sont actives.
 - **Mineurs** : la tranche « 17 à 19 ans » peut contenir des mineurs. Le texte d'information demande l'accord d'un parent ou tuteur. Pour les vidéos, une autorisation écrite du parent est indispensable.
 - **Aucun chiffre publié avant vérification.** Pas de résultats partiels sur les réseaux pendant la collecte.

@@ -123,11 +123,6 @@ for q in spec['questions']:
         wr.add_data_validation(dv); dv.add(f"{col[key]}2:{col[key]}1000")
 dz = DataValidation(type='list', formula1='"' + ','.join(zones) + '"', allow_blank=True); wr.add_data_validation(dz); dz.add(f"{col['zone']}2:{col['zone']}1000")
 
-wt = wb.create_sheet('Témoignages')
-for i, t in enumerate(['Date', 'Choix', 'Contact (conservé séparément des réponses)', 'Statut (à contacter / contacté / enregistré / refus)', 'Autorisation d’image signée ?']):
-    x = wt.cell(1, i + 1, t); x.font = head; x.fill = hfill; x.alignment = Alignment(wrap_text=True); wt.column_dimensions[L(i + 1)].width = 34
-wt.freeze_panes = 'A2'
-
 wm = wb.create_sheet('Ambassadeurs')
 for i, t in enumerate(['Code source (dans le lien ?s=)', 'Nom', 'Pays / zone', 'Contact', 'Date de début', 'Réponses reçues', 'Objectif', 'Remarques']):
     x = wm.cell(1, i + 1, t); x.font = head; x.fill = hfill; x.alignment = Alignment(wrap_text=True); wm.column_dimensions[L(i + 1)].width = 24

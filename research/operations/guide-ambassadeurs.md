@@ -48,11 +48,11 @@ C'est grâce à lui que l'équipe voit combien de réponses vous amenez. **Utili
 
 ## 6. Mineurs (17 ans)
 
-Si le jeune a moins de 18 ans, il doit avoir **l'accord d'un parent ou tuteur** avant de répondre. Pour un témoignage vidéo ou audio, l'équipe demandera une autorisation écrite : ne filmez ni n'enregistrez personne vous-même.
+Si le jeune a moins de 18 ans, il doit avoir **l'accord d'un parent ou tuteur** avant de répondre. Le questionnaire ne demande aucun témoignage : si l'équipe propose plus tard un témoignage vidéo ou audio, elle demandera une autorisation écrite. Ne filmez ni n'enregistrez personne vous-même.
 
 ## 7. Questions fréquentes
 
-**« Est-ce vraiment anonyme ? »** Oui : aucun nom ni adresse n'est demandé et l'adresse IP n'est pas enregistrée. Seul le contact laissé volontairement pour un témoignage est enregistré, à part des réponses.
+**« Est-ce vraiment anonyme ? »** Oui : aucun nom ni adresse n'est demandé et l'adresse IP n'est pas enregistrée. Rien ne permet de relier une réponse à une personne.
 **« Je n'ai pas terminé mes études / j'ai abandonné, je peux répondre ? »** Oui, c'est même très utile.
 **« J'étudie en anglais, je peux répondre en français ? »** Oui : le questionnaire est en français et une question porte justement sur la langue des cours.
 **« Je suis rentré(e) en RDC. »** Vous pouvez répondre si vous avez étudié hors de RDC.

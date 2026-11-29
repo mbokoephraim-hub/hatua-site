@@ -1,7 +1,7 @@
 <?php
 /**
  * Tableau de suivi de l'enquête (réservé à l'équipe).
- *   POST /api/enquete-admin.php  {"token":"…", "action":"stats"|"export_xlsx"|"export_csv"|"contacts"|"contacts_csv"|"purge_test"}
+ *   POST /api/enquete-admin.php  {"token":"…", "action":"stats"|"export_xlsx"|"export_csv"|"purge_test"}
  * Le jeton est la phrase écrite dans enquete-data/admin.token (voir _lib.php). Il n'est jamais mis dans une adresse.
  * Sans ce fichier, tout accès est refusé.
  */
@@ -103,7 +103,6 @@ function stats(PDO $pdo): array
         'zones' => $zones, 'zoneTargets' => $spec['zoneTargets'], 'perZone' => $perZone,
         'genre' => $cross(1), 'section' => $cross(8), 'domaine' => $cross(13),
         'weeks' => $weeks, 'sources' => $sources, 'dist' => $dist,
-        'testimonies' => (int) $pdo->query('SELECT COUNT(*) FROM contacts')->fetchColumn(),
         'testRows' => (int) $pdo->query("SELECT COUNT(*) FROM responses WHERE source = 'test'")->fetchColumn(),
     ];
 }
@@ -117,7 +116,6 @@ function header_cols(): array
             $h[] = 'Q' . $q['n'] . 'b ' . $q['followUp']['short'];
         }
     }
-    $h[] = 'Accepte de témoigner';
     return $h;
 }
 
@@ -132,7 +130,6 @@ function table_rows(array $rows): array
                 $line[] = $r['data'][$q['followUp']['name']] ?? '';
             }
         }
-        $line[] = $r['testimony'];
         $out[] = $line;
     }
     return $out;
@@ -221,7 +218,7 @@ function send_xlsx(string $name, array $sheets): never
 
 function suivi_sheet(array $s): array
 {
-    $rows = [['Indicateur', 'Valeur'], ['Réponses reçues', $s['total']], ['Objectif', $s['target']], ['Reçues ces 7 derniers jours', $s['last7']], ['Témoignages proposés', $s['testimonies']], ['', ''], ['Zone', 'Cible', 'Reçues']];
+    $rows = [['Indicateur', 'Valeur'], ['Réponses reçues', $s['total']], ['Objectif', $s['target']], ['Reçues ces 7 derniers jours', $s['last7']], ['', ''], ['Zone', 'Cible', 'Reçues']];
     foreach ($s['zones'] as $z) {
         $rows[] = [$z, $s['zoneTargets'][$z] ?? 0, $s['perZone'][$z]];
     }
@@ -260,11 +257,6 @@ try {
         case 'export_xlsx':
             $s = stats($pdo);
             send_xlsx("enquete-hatua-$stamp.xlsx", ['Suivi' => suivi_sheet($s), 'Réponses' => array_merge([header_cols()], table_rows(all_rows($pdo)))]);
-        case 'contacts':
-            json_out(['contacts' => $pdo->query('SELECT id, day, choice, contact, status FROM contacts ORDER BY id')->fetchAll()]);
-        case 'contacts_csv':
-            $c = $pdo->query('SELECT id, day, choice, contact, status FROM contacts ORDER BY id')->fetchAll();
-            send_csv("enquete-temoignages-$stamp.csv", ['N°', 'Date', 'Choix', 'Contact', 'Statut'], array_map('array_values', $c));
         case 'purge_test':
             $n = $pdo->exec("DELETE FROM responses WHERE source = 'test'");
             json_out(['deleted' => $n]);

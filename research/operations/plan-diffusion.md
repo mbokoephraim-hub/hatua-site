@@ -93,9 +93,6 @@ Remplacez `LIEN` par votre lien personnel (`https://research.hatuafoundation.org
 > Nous vous enverrons les résultats de l'enquête une fois vérifiés. Merci pour votre appui.
 > L'équipe HATUA Research & Impact
 
-### Appel à témoignages (vidéo d'une minute)
-> Ton parcours peut aider les plus jeunes. Nous cherchons 10 jeunes pour raconter, en moins d'une minute, un moment marquant de leur parcours : le choc du niveau, la langue, la solitude, le choix de la filière, la recherche de stage. Vidéo ou audio, ta participation est libre. Tu peux proposer ta candidature à la fin du questionnaire : LIEN
-
 ### Remerciement aux participants et aux relais
 > Merci ! Grâce à toi, nous avons déjà [N] réponses. Les résultats seront partagés une fois vérifiés. Continue à relayer le lien autour de toi 🙏
 
@@ -108,6 +105,6 @@ Remplacez `LIEN` par votre lien personnel (`https://research.hatuafoundation.org
 | Lancement | Message de lancement partout, un post « pourquoi cette enquête » |
 | +1 | Relance douce, remerciements aux premiers relais |
 | +2 | Visuel « 8 questions que nous posons » (sans résultat) |
-| +4 et ensuite | Appel à témoignages, relances ciblées sur les zones en retard |
+| +4 et ensuite | Relances ciblées sur les zones en retard |
 | Mi-parcours | Point d'étape : seul le **nombre de participants** est publié, aucun résultat |
 | Dernière semaine | « Plus que 7 jours » |
