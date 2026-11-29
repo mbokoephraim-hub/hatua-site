@@ -1,0 +1,24 @@
+{
+  "name": "hatua-research",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HATUA Research & Impact : études, campagnes de recherche, revues et données de HATUA Foundation (research.hatuafoundation.org)",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.3.5",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.5"
+  }
+}

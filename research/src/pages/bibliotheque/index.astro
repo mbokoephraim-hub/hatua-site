@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ResearchCard from '../../components/ResearchCard.astro';
+import { KIND_INFO, getRecherches, type Kind } from '../../utils/recherches';
+
+const all = await getRecherches();
+const kinds = Object.keys(KIND_INFO) as Kind[];
+const tags = [...new Set(all.flatMap((r) => r.data.tags))].sort((a, b) => a.localeCompare(b, 'fr'));
+---
+<BaseLayout title="Bibliothèque" description="Toutes les campagnes, études, revues, rapports, notes et données de HATUA Foundation." current="bibliotheque">
+  <section class="bg-sand py-12">
+    <div class="container-r">
+      <span class="eyebrow">Bibliothèque</span>
+      <h1 class="mt-2 text-4xl font-bold">Tout ce que nous publions</h1>
+      <p class="mt-3 max-w-2xl text-muted">Campagnes, études, revues de littérature, rapports, notes et données. Filtrez par rubrique ou cherchez un mot.</p>
+      <div class="mt-6 flex max-w-xl items-center gap-2 rounded-full border border-line bg-white p-1.5">
+        <label for="filtre" class="sr-only">Rechercher</label>
+        <input id="filtre" type="search" placeholder="Rechercher par titre, thème ou auteur…" class="min-w-0 flex-1 bg-transparent px-4 py-2.5 outline-none" autocomplete="off" />
+      </div>
+      <div class="mt-5 flex flex-wrap gap-2" role="group" aria-label="Rubriques">
+        <button type="button" data-kind-btn="" class="chip kind-btn is-on">Tout <b data-count="">{all.length}</b></button>
+        {kinds.map((k) => <button type="button" data-kind-btn={k} class="chip kind-btn">{KIND_INFO[k].plural} <b>{all.filter((r) => r.data.kind === k).length}</b></button>)}
+      </div>
+      {tags.length > 0 && <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Thèmes">
+        {tags.map((t) => <button type="button" data-tag-btn={t.toLowerCase()} class="chip tag-btn !bg-white border border-line">#{t}</button>)}
+      </div>}
+    </div>
+  </section>
+  <section class="container-r mt-10">
+    <p class="mb-4 text-sm font-semibold text-muted" aria-live="polite"><span id="nb">{all.length}</span> résultat<span id="pl">{all.length > 1 ? 's' : ''}</span></p>
+    <div id="liste" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{all.map((r) => <div data-wrap><ResearchCard item={r} /></div>)}</div>
+    <p id="vide" hidden class="rounded-2xl border border-dashed border-line bg-white p-10 text-center text-muted">Aucun résultat pour ces critères. Essayez un autre mot ou une autre rubrique.</p>
+  </section>
+</BaseLayout>
+<style>
+  .kind-btn, .tag-btn { cursor: pointer; padding: .45rem .9rem; font-size: .85rem; }
+  .kind-btn b { margin-left: .25rem; opacity: .7; }
+  .kind-btn.is-on, .tag-btn.is-on { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+</style>
+<script>
+  const input = document.getElementById('filtre') as HTMLInputElement;
+  const wraps = [...document.querySelectorAll<HTMLElement>('[data-wrap]')];
+  const kindBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-kind-btn]')];
+  const tagBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-tag-btn]')];
+  const params = new URLSearchParams(location.search);
+  let kind = params.get('type') ?? '';
+  let tag = '';
+  input.value = params.get('q') ?? '';
+  const apply = () => {
+    const q = input.value.trim().toLowerCase();
+    let n = 0;
+    wraps.forEach((w) => {
+      const c = w.querySelector<HTMLElement>('[data-item]')!;
+      const ok = (!kind || c.dataset.kind === kind) && (!q || (c.dataset.text ?? '').includes(q)) && (!tag || (c.dataset.text ?? '').includes(tag));
+      w.hidden = !ok;
+      if (ok) n++;
+    });
+    document.getElementById('nb')!.textContent = String(n);
+    document.getElementById('pl')!.textContent = n > 1 ? 's' : '';
+    document.getElementById('vide')!.hidden = n !== 0;
+    kindBtns.forEach((b) => b.classList.toggle('is-on', (b.dataset.kindBtn ?? '') === kind));
+    tagBtns.forEach((b) => b.classList.toggle('is-on', b.dataset.tagBtn === tag));
+  };
+  kindBtns.forEach((b) => b.addEventListener('click', () => { kind = b.dataset.kindBtn ?? ''; apply(); }));
+  tagBtns.forEach((b) => b.addEventListener('click', () => { tag = tag === b.dataset.tagBtn ? '' : (b.dataset.tagBtn ?? ''); apply(); }));
+  input.addEventListener('input', apply);
+  apply();
+</script>

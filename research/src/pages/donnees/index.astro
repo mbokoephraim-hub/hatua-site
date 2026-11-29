@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ResearchCard from '../../components/ResearchCard.astro';
+import { getRecherches } from '../../utils/recherches';
+
+const all = (await getRecherches()).filter((r) => r.data.kind === 'donnees');
+---
+<BaseLayout title="Données ouvertes" description="Jeux de données et fiches méthodologiques de HATUA Foundation, à télécharger et à réutiliser." current="donnees">
+  <section class="bg-sand py-12">
+    <div class="container-r">
+      <span class="eyebrow">Données</span>
+      <h1 class="mt-2 text-4xl font-bold">Données ouvertes</h1>
+      <p class="mt-3 max-w-2xl text-muted">Jeux de données et fiches méthodologiques à télécharger et à réutiliser, en citant la source. Chaque jeu est publié avec sa méthode de collecte.</p>
+    </div>
+  </section>
+  <div class="container-r mt-10">
+    {all.length === 0
+      ? <div class="rounded-2xl border border-dashed border-line bg-white p-10 text-center"><p class="font-display text-xl font-bold text-secondary">Les premiers jeux de données arrivent.</p><p class="mt-2 text-muted">Ils seront publiés ici après vérification, avec leur méthodologie. En attendant, parcourez <a class="font-bold text-primary underline" href="/bibliotheque/">la bibliothèque</a>.</p></div>
+      : <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{all.map((r) => <ResearchCard item={r} />)}</div>}
+  </div>
+</BaseLayout>

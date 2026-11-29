@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+<BaseLayout title="À propos et comment citer" description="Ce qu'est HATUA Research & Impact, comment nous publions et comment citer nos travaux." current="a-propos">
+  <section class="bg-sand py-12">
+    <div class="container-r"><span class="eyebrow">À propos</span><h1 class="mt-2 max-w-3xl text-4xl font-bold">La plateforme de recherche de HATUA Foundation</h1></div>
+  </section>
+  <div class="container-r mt-10 grid gap-10 lg:grid-cols-[1fr_20rem]">
+    <div class="prose-r">
+      <p>HATUA Research &amp; Impact est l’espace où <strong>HATUA Foundation</strong> réunit tout ce qu’elle produit pour <strong>informer, outiller et mener des campagnes d’études et de recherche à fort impact</strong> : données, campagnes, études, revues de littérature, rapports et notes.</p>
+      <h2>Ce que vous y trouverez</h2>
+      <ul>
+        <li><strong>Campagnes de recherche</strong> : les actions de terrain, avec leur public, leur calendrier et leurs documents.</li>
+        <li><strong>Études, revues et notes</strong> : pour comprendre un enjeu à partir de sources et de méthodes explicites.</li>
+        <li><strong>Rapports</strong> : les restitutions et les bilans.</li>
+        <li><strong>Données ouvertes</strong> : des jeux de données et leurs fiches méthodologiques.</li>
+      </ul>
+      <h2>Nos règles de publication</h2>
+      <ul>
+        <li>Aucun chiffre n’est publié sans source ni vérification.</li>
+        <li>Chaque étude ou jeu de données précise sa méthode de collecte.</li>
+        <li>Les données concernant des mineurs ne sont publiées que de façon agrégée et anonyme.</li>
+        <li>Les documents peuvent être téléchargés et réutilisés à condition de citer la source.</li>
+      </ul>
+      <h2 id="citer">Comment citer nos travaux</h2>
+      <p>Chaque fiche affiche sa référence prête à copier, au format : <em>Auteurs (année). Titre. HATUA Research &amp; Impact, HATUA Foundation, Kinshasa. Adresse de la page.</em></p>
+      <h2>Une question, une collaboration ?</h2>
+      <p>Chercheurs, écoles, partenaires, institutions : écrivez-nous. Nous partageons volontiers nos méthodes et nos données.</p>
+      <p><a class="btn btn-primary" style="color:#fff;text-decoration:none" href="https://hatuafoundation.org/contact/">Nous contacter <Icon name="arrow" size={18} /></a></p>
+    </div>
+    <aside class="card h-fit p-5">
+      <h2 class="font-display text-sm font-bold uppercase tracking-widest text-primary">La fondation</h2>
+      <p class="mt-3 text-sm leading-relaxed text-muted">HATUA Foundation agit à Kinshasa pour permettre aux jeunes et aux communautés d’apprendre, de développer leurs capacités et de progresser durablement. Étape après étape.</p>
+      <a href="https://hatuafoundation.org" class="btn btn-outline btn-small mt-4">hatuafoundation.org <Icon name="external" size={14} /></a>
+    </aside>
+  </div>
+</BaseLayout>

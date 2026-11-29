@@ -1,0 +1,111 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import ResearchCard from '../../components/ResearchCard.astro';
+import { KIND_INFO, STATUS_LABEL, citation, fileExt, fileSize, formatDate, getRecherches } from '../../utils/recherches';
+
+export async function getStaticPaths() {
+  const all = await getRecherches();
+  return all.map((item) => ({ params: { slug: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+const d = item.data;
+const k = KIND_INFO[d.kind];
+const { Content } = await render(item);
+const all = await getRecherches();
+const similar = all.filter((r) => r.id !== item.id && (r.data.kind === d.kind || r.data.tags.some((t) => d.tags.includes(t)))).slice(0, 3);
+const cite = citation(item, Astro.site!);
+const facts = [
+  d.period && { icon: 'calendar', label: 'Période', value: d.period },
+  d.place && { icon: 'pin', label: 'Lieu', value: d.place },
+  d.population && { icon: 'users', label: 'Public', value: d.population },
+].filter(Boolean) as { icon: string; label: string; value: string }[];
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': d.kind === 'donnees' ? 'Dataset' : 'Report',
+  name: d.title,
+  description: d.summary,
+  datePublished: d.date.toISOString().slice(0, 10),
+  author: d.authors.map((a) => ({ '@type': 'Person', name: a })),
+  publisher: { '@type': 'Organization', name: 'HATUA Foundation', url: 'https://hatuafoundation.org' },
+  inLanguage: 'fr',
+};
+---
+<BaseLayout title={d.title} description={d.summary} image={d.image ?? '/og-image.png'} type="article" current={d.kind === 'campagne' ? 'campagnes' : d.kind === 'donnees' ? 'donnees' : 'bibliotheque'}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <section class="bg-sand py-10 md:py-14">
+    <div class="container-r">
+      <a href={d.kind === 'campagne' ? '/campagnes/' : d.kind === 'donnees' ? '/donnees/' : '/bibliotheque/'} class="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline"><Icon name="back" size={16} /> {d.kind === 'campagne' ? 'Campagnes' : d.kind === 'donnees' ? 'Données' : 'Bibliothèque'}</a>
+      <div class="mt-4 flex flex-wrap items-center gap-2">
+        <span class="chip chip-terre">{k.label}</span>
+        {d.status && <span class:list={['chip', d.status === 'en-cours' ? 'chip-live' : '']}>{STATUS_LABEL[d.status]}</span>}
+        {d.tags.map((t) => <span class="chip">#{t}</span>)}
+      </div>
+      <h1 class="mt-4 max-w-4xl text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">{d.title}</h1>
+      <p class="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{d.summary}</p>
+      <p class="mt-5 text-sm font-semibold text-muted">Par {d.authors.join(', ')} · {formatDate(d.date)}</p>
+    </div>
+  </section>
+
+  <div class="container-r mt-10 grid gap-10 lg:grid-cols-[1fr_20rem]">
+    <article>
+      {d.image && <img src={d.image} alt={d.imageAlt ?? ''} width="1200" height="675" class="mb-8 aspect-[16/9] w-full rounded-3xl object-cover shadow-lg" />}
+      <div class="prose-r"><Content /></div>
+    </article>
+
+    <aside class="space-y-5 lg:sticky lg:top-24 lg:self-start">
+      {facts.length > 0 && (
+        <div class="card p-5">
+          <h2 class="font-display text-sm font-bold uppercase tracking-widest text-primary">En bref</h2>
+          <dl class="mt-3 space-y-3">
+            {facts.map((f) => <div class="flex gap-3"><span class="mt-0.5 text-primary"><Icon name={f.icon} size={18} /></span><div><dt class="text-xs font-bold uppercase tracking-wide text-muted">{f.label}</dt><dd class="font-semibold">{f.value}</dd></div></div>)}
+          </dl>
+        </div>
+      )}
+
+      <div class="card p-5">
+        <h2 class="font-display text-sm font-bold uppercase tracking-widest text-primary">Documents</h2>
+        {d.files.length === 0 && !d.externalUrl && <p class="mt-3 text-sm text-muted">Aucun document pour le moment. Les fichiers seront ajoutés ici dès leur validation.</p>}
+        <ul class="mt-3 space-y-2">
+          {d.files.map((f) => {
+            const size = fileSize(f.file);
+            return (
+              <li><a href={f.file} download class="flex items-center gap-3 rounded-xl border border-line p-3 transition hover:bg-sand">
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-secondary-50 text-secondary"><Icon name="download" size={18} /></span>
+                <span class="min-w-0 flex-1"><strong class="block text-sm leading-snug">{f.label}</strong><span class="text-xs text-muted">{[fileExt(f.file), size, f.note].filter(Boolean).join(' · ')}</span></span>
+              </a></li>
+            );
+          })}
+          {d.externalUrl && (
+            <li><a href={d.externalUrl} class="flex items-center gap-3 rounded-xl border border-line p-3 transition hover:bg-sand">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary-50 text-primary"><Icon name="external" size={18} /></span>
+              <span class="min-w-0 flex-1"><strong class="block text-sm leading-snug">{d.externalLabel ?? 'Lire la publication'}</strong><span class="text-xs text-muted">{new URL(d.externalUrl).hostname}</span></span>
+            </a></li>
+          )}
+        </ul>
+      </div>
+
+      <div class="card p-5">
+        <h2 class="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-widest text-primary"><Icon name="quote" size={16} /> Comment citer</h2>
+        <p id="citation" class="mt-3 rounded-xl bg-sand p-3 text-sm leading-relaxed [overflow-wrap:anywhere]">{cite}</p>
+        <button type="button" id="copier" class="btn btn-outline btn-small mt-3 w-full justify-center"><Icon name="copy" size={16} /> <span>Copier la référence</span></button>
+      </div>
+    </aside>
+  </div>
+
+  {similar.length > 0 && (
+    <section class="container-r mt-16">
+      <h2 class="text-2xl font-bold">À lire aussi</h2>
+      <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{similar.map((r) => <ResearchCard item={r} />)}</div>
+    </section>
+  )}
+</BaseLayout>
+<script>
+  const btn = document.getElementById('copier');
+  const txt = document.getElementById('citation');
+  btn?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(txt?.textContent ?? ''); } catch { const r = document.createRange(); r.selectNodeContents(txt!); getSelection()?.removeAllRanges(); getSelection()?.addRange(r); }
+    const s = btn.querySelector('span'); if (s) { s.textContent = 'Référence copiée'; setTimeout(() => { s.textContent = 'Copier la référence'; }, 2200); }
+  });
+</script>

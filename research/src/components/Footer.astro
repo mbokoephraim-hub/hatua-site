@@ -1,0 +1,31 @@
+---
+import { SITE_NAME } from '../utils/recherches';
+const year = new Date().getFullYear();
+---
+<footer class="mt-20 bg-primary text-white">
+  <div class="container-r grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div>
+      <img src="/logo-light.png" alt="HATUA Foundation" width="160" height="50" class="h-11 w-auto" />
+      <p class="mt-4 max-w-sm text-sm leading-relaxed text-white/80">{SITE_NAME} réunit les études, les campagnes de recherche, les revues, les rapports et les données de HATUA Foundation, pour informer, outiller et agir avec impact.</p>
+    </div>
+    <div>
+      <h2 class="font-display text-sm font-bold uppercase tracking-widest !text-accent">Explorer</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li><a class="hover:underline" href="/bibliotheque/">Bibliothèque</a></li>
+        <li><a class="hover:underline" href="/campagnes/">Campagnes de recherche</a></li>
+        <li><a class="hover:underline" href="/donnees/">Données ouvertes</a></li>
+        <li><a class="hover:underline" href="/a-propos/">À propos et comment citer</a></li>
+        <li><a class="hover:underline" href="/rss.xml">Flux RSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="font-display text-sm font-bold uppercase tracking-widest !text-accent">La fondation</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li><a class="hover:underline" href="https://hatuafoundation.org">hatuafoundation.org</a></li>
+        <li><a class="hover:underline" href="https://hatuafoundation.org/projets/echos/">Projet ÉCHOS</a></li>
+        <li><a class="hover:underline" href="https://hatuafoundation.org/contact/">Nous contacter</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/15 py-5 text-center text-xs text-white/70">© {year} HATUA Foundation · Kinshasa, RDC · Chaque pas compte.</div>
+</footer>
