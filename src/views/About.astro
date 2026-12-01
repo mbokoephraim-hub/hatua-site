@@ -139,9 +139,10 @@ const photos = [
 
   <!-- Notre signature : les pas -->
   <section class="section tone-terre" aria-labelledby="signature">
-    <div class="container-site">
+    <div class="container-site grid items-start gap-8 lg:gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+    <div class="min-w-0">
       <SectionTitle number="02" eyebrow={T.signatureEyebrow} title={profile.signature} id="signature" />
-      <ol class="mt-10 grid grid-cols-2 items-end gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <ol class="mt-10 grid grid-cols-2 items-end gap-3 sm:grid-cols-3 xl:grid-cols-6">
         {
           profile.steps.map((st, i) => (
             <li class={`reveal reveal-delay-${(i % 3) + 1} flex flex-col justify-end rounded-2xl p-4 ${['bg-accent text-secondary-dark', 'bg-hibiscus/80 text-secondary-dark', 'bg-hibiscus text-secondary-dark', 'bg-primary-light text-white', 'bg-primary text-white', 'bg-accent text-secondary-dark'][i]}`} style={`min-height:${6 + i * 1.1}rem`}>
@@ -157,11 +158,13 @@ const photos = [
       <p class="mt-2 text-sm font-semibold tracking-wide text-eyebrow uppercase" aria-hidden="true"></p>
     </div>
     <SectionPhoto src="/images/a-propos/signature.webp" pos="50% 45%" alt={lang === 'fr' ? "Trois membres de HATUA Foundation en tee-shirt vert lèvent le pouce devant le mur peint du Lycée Tobongisa" : "Three HATUA Foundation members in green T-shirts give a thumbs up in front of the painted wall of Lycée Tobongisa"} />
+    </div>
   </section>
 
   <!-- Pourquoi l'éducation -->
   <section class="section tone-ivoire" aria-labelledby="pourquoi">
-    <div class="container-site">
+    <div class="container-site grid items-start gap-8 lg:gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+    <div class="min-w-0">
       <SectionTitle number="03" eyebrow={profile.why.title} title={profile.why.lead} id="pourquoi" />
       <div class="reveal prose-hatua mt-8 grid gap-6 text-lg leading-relaxed text-ink md:grid-cols-2">
         {profile.why.paragraphs.map((p) => <p>{p}</p>)}
@@ -177,12 +180,14 @@ const photos = [
       </ul>
       <p class="reveal mt-10 rounded-2xl border-l-4 border-hibiscus bg-secondary-50/70 p-6 font-display text-lg font-semibold text-secondary sm:text-xl">{profile.why.callout}</p>
     </div>
-    <SectionPhoto src="/images/a-propos/pourquoi.webp" pos="50% 30%" alt={lang === 'fr' ? "Un membre de HATUA Foundation s’adresse aux élèves en classe, devant un tableau" : "A HATUA Foundation team member addresses students in class, in front of a blackboard"} />
+    <SectionPhoto src="/images/a-propos/pourquoi.webp" pos="66% 40%" alt={lang === 'fr' ? "Un membre de HATUA Foundation s’adresse aux élèves en classe, devant un tableau" : "A HATUA Foundation team member addresses students in class, in front of a blackboard"} left />
+    </div>
   </section>
 
   <!-- Une éducation transversale -->
   <section class="section tone-baobab" aria-labelledby="transversale">
-    <div class="container-site">
+    <div class="container-site grid items-start gap-8 lg:gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+    <div class="min-w-0">
       <SectionTitle number="04" eyebrow={profile.transversal.title} title={profile.transversal.dimensionsTitle} intro={profile.transversal.lead} id="transversale" />
       <h3 class="mt-10 text-sm font-bold tracking-[0.14em] uppercase">{profile.transversal.publicsTitle}</h3>
       <ul class="mt-5 grid gap-5 md:grid-cols-3">
@@ -207,12 +212,14 @@ const photos = [
       </ol>
       <p class="reveal mt-10 font-display text-xl font-semibold text-accent">{profile.transversal.callout}</p>
     </div>
-    <SectionPhoto src="/images/a-propos/transversale.webp" pos="50% 35%" alt={lang === 'fr' ? "Un animateur debout au milieu d’une classe, entouré d’élèves qui lèvent la main en tenant des feuilles" : "A facilitator standing in the middle of a classroom, surrounded by students raising their hands and holding sheets of paper"} />
+    <SectionPhoto src="/images/a-propos/transversale.webp" pos="30% 40%" alt={lang === 'fr' ? "Un animateur debout au milieu d’une classe, entouré d’élèves qui lèvent la main en tenant des feuilles" : "A facilitator standing in the middle of a classroom, surrounded by students raising their hands and holding sheets of paper"} />
+    </div>
   </section>
 
   <!-- Nos fils rouges -->
   <section class="section tone-blanc" aria-labelledby="fils">
-    <div class="container-site">
+    <div class="container-site grid items-start gap-8 lg:gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+    <div class="min-w-0">
       <SectionTitle number="05" eyebrow={profile.threads.title} title={profile.threads.lead} id="fils" />
       <ol class="mt-10 grid gap-5 md:grid-cols-3">
         {profile.threads.items.map((it, i) => (
@@ -229,12 +236,14 @@ const photos = [
       </div>
       <p class="reveal mt-8 font-display text-xl font-semibold text-secondary">{profile.threads.callout}</p>
     </div>
-    <SectionPhoto src="/images/a-propos/fils-rouges.webp" pos="50% 30%" alt={lang === 'fr' ? "Un animateur de HATUA Foundation en tee-shirt vert explique devant un tableau de français" : "A HATUA Foundation facilitator in a green T-shirt explains in front of a French-lesson blackboard"} />
+    <SectionPhoto src="/images/a-propos/fils-rouges.webp" pos="46% 40%" alt={lang === 'fr' ? "Un animateur de HATUA Foundation en tee-shirt vert explique devant un tableau de français" : "A HATUA Foundation facilitator in a green T-shirt explains in front of a French-lesson blackboard"} left />
+    </div>
   </section>
 
   <!-- Notre manière d'agir -->
   <section class="section tone-ivoire" aria-labelledby="maniere">
-    <div class="container-site">
+    <div class="container-site grid items-start gap-8 lg:gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+    <div class="min-w-0">
       <SectionTitle number="06" eyebrow={profile.approach.title} title={profile.approach.lead} id="maniere" />
       <ol class="mt-10 space-y-3">
         {profile.approach.steps.map((st, i) => (
@@ -246,14 +255,16 @@ const photos = [
       </ol>
       <p class="reveal mt-8 font-display text-xl font-semibold text-secondary">{profile.approach.callout}</p>
     </div>
-    <SectionPhoto src="/images/a-propos/maniere.webp" pos="25% 35%" alt={lang === 'fr' ? "Une jeune femme de HATUA Foundation se penche vers des élèves pour leur remettre un document" : "A young HATUA Foundation woman leans toward students to hand them a document"} />
+    <SectionPhoto src="/images/a-propos/maniere.webp" pos="22% 40%" alt={lang === 'fr' ? "Une jeune femme de HATUA Foundation se penche vers des élèves pour leur remettre un document" : "A young HATUA Foundation woman leans toward students to hand them a document"} />
+    </div>
   </section>
 
   <!-- Nos principes -->
   <section class="section tone-baobab" aria-labelledby="valeurs">
-    <div class="container-site">
+    <div class="container-site grid items-start gap-8 lg:gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+    <div class="min-w-0">
       <SectionTitle number="07" eyebrow={T.valuesEyebrow} title={T.valuesTitle} intro={T.valuesIntro} id="valeurs" />
-      <ol class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+      <ol class="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {
           values.map((v, i) => (
             <li class={`card reveal reveal-delay-${(i % 3) + 1} relative`}>
@@ -265,12 +276,14 @@ const photos = [
         }
       </ol>
     </div>
-    <SectionPhoto src="/images/a-propos/principes.webp" pos="50% 40%" alt={lang === 'fr' ? "Des élèves en uniforme blanc et bleu lèvent la main dans une salle de classe" : "Students in white and blue uniforms raise their hands in a classroom"} />
+    <SectionPhoto src="/images/a-propos/principes.webp" pos="42% 40%" alt={lang === 'fr' ? "Des élèves en uniforme blanc et bleu lèvent la main dans une salle de classe" : "Students in white and blue uniforms raise their hands in a classroom"} left />
+    </div>
   </section>
 
   <!-- Notre approche de l'impact -->
   <section class="section tone-miel" aria-labelledby="impact">
-    <div class="container-site">
+    <div class="container-site grid items-start gap-8 lg:gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+    <div class="min-w-0">
       <SectionTitle number="08" eyebrow={profile.impact.title} title={profile.impact.callout} id="impact" />
       <p class="reveal mt-6 max-w-4xl text-lg leading-relaxed">{profile.impact.lead}</p>
       <ol class="mt-10 space-y-3">
@@ -282,12 +295,14 @@ const photos = [
         ))}
       </ol>
     </div>
-    <SectionPhoto src="/images/a-propos/impact.webp" pos="50% 40%" alt={lang === 'fr' ? "Un membre de HATUA Foundation, un papier à la main, échange avec les élèves" : "A HATUA Foundation team member, paper in hand, talks with students"} />
+    <SectionPhoto src="/images/a-propos/impact.webp" pos="62% 40%" alt={lang === 'fr' ? "Un membre de HATUA Foundation, un papier à la main, échange avec les élèves" : "A HATUA Foundation team member, paper in hand, talks with students"} />
+    </div>
   </section>
 
   <!-- Ce qui nous distingue -->
   <section class="section tone-blanc" aria-labelledby="distingue">
-    <div class="container-site">
+    <div class="container-site grid items-start gap-8 lg:gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+    <div class="min-w-0">
       <SectionTitle number="09" eyebrow={profile.distinct.title} title={profile.distinct.lead} id="distingue" />
       <ol class="mt-10 divide-y divide-sand">
         {profile.distinct.items.map((d, i) => (
@@ -299,12 +314,13 @@ const photos = [
       </ol>
       <p class="reveal mt-8 rounded-2xl bg-secondary p-6 text-center font-display text-xl font-semibold text-accent">{profile.distinct.callout}</p>
     </div>
-    <SectionPhoto src="/images/a-propos/distingue.webp" pos="50% 30%" alt={lang === 'fr' ? "Un membre de HATUA Foundation présente le programme ÉCHOS aux élèves devant le tableau" : "A HATUA Foundation team member presents the ÉCHOS programme to students in front of the blackboard"} />
+    <SectionPhoto src="/images/a-propos/distingue.webp" pos="46% 40%" alt={lang === 'fr' ? "Un membre de HATUA Foundation présente le programme ÉCHOS aux élèves devant le tableau" : "A HATUA Foundation team member presents the ÉCHOS programme to students in front of the blackboard"} left />
+    </div>
   </section>
 
   <!-- Publics et partenaires -->
   <section class="section tone-ivoire" aria-labelledby="publics">
-    <div class="container-site grid gap-12 lg:grid-cols-2">
+    <div class="container-site grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.9fr)]">
       <div>
         <SectionTitle number="10" eyebrow={profile.audiences.publicsTitle} title={profile.audiences.publicsLead} id="publics" />
         <div class="mt-8 space-y-6">
@@ -322,8 +338,8 @@ const photos = [
         <ul class="mt-6 space-y-2.5">{profile.audiences.partners.map((x) => (<li class="reveal flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary"></span>{x}</li>))}</ul>
         <p class="reveal mt-8 rounded-2xl bg-secondary p-6 leading-relaxed text-white">{profile.audiences.callout}</p>
       </div>
+    <SectionPhoto src="/images/a-propos/publics.webp" pos="50% 40%" alt={lang === 'fr' ? "Une élève lit attentivement un communiqué, la main contre la tempe, à son pupitre" : "A student reads a notice carefully at her desk, her hand against her temple"} />
     </div>
-    <SectionPhoto src="/images/a-propos/publics.webp" pos="50% 45%" alt={lang === 'fr' ? "Une élève lit attentivement un communiqué, la main contre la tempe, à son pupitre" : "A student reads a notice carefully at her desk, her hand against her temple"} />
   </section>
 
   <!-- La fondatrice et notre ambition -->
@@ -353,7 +369,6 @@ const photos = [
         </ul>
       </div>
     </div>
-    <SectionPhoto src="/images/a-propos/ambition.webp" pos="50% 40%" alt={lang === 'fr' ? "Trois membres de HATUA Foundation en tee-shirt vert, les bras croisés, devant le mur du Lycée Tobongisa" : "Three HATUA Foundation members in green T-shirts, arms crossed, in front of the wall of Lycée Tobongisa"} />
   </section>
 
   <section class="section tone-blanc pt-0">

@@ -1,11 +1,12 @@
 ---
-/** Grande photo en bandeau, placée à la fin d'une section (page À propos). */
+/**
+ * Photo à côté du texte d'une section (page À propos) : format portrait de la même hauteur environ que le texte,
+ * qui suit la lecture (ordinateur), ou format paysage sous le texte (téléphone). `left` la place à gauche du texte.
+ */
 import { url } from '../utils/url';
-interface Props { src: string; alt: string; pos?: string }
-const { src, alt, pos = 'center' } = Astro.props;
+interface Props { src: string; alt: string; pos?: string; left?: boolean }
+const { src, alt, pos = 'center', left = false } = Astro.props;
 ---
-<div class="container-site mt-10">
-  <figure class="reveal">
-    <img src={url(src)} alt={alt} width="1600" height="900" decoding="async" class="aspect-[3/2] w-full rounded-3xl object-cover shadow-lg sm:aspect-[16/9] lg:aspect-[21/9]" style={`object-position:${pos}`} />
-  </figure>
-</div>
+<figure class:list={['reveal relative aspect-[3/2] overflow-hidden rounded-3xl shadow-lg sm:aspect-[16/10] lg:sticky lg:top-24 lg:aspect-[4/5] lg:self-start', left && 'lg:order-first']}>
+  <img src={url(src)} alt={alt} width="1600" height="900" decoding="async" class="absolute inset-0 h-full w-full object-cover" style={`object-position:${pos}`} />
+</figure>
