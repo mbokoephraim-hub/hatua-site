@@ -10,10 +10,9 @@ export const site = {
 
   // Notre histoire (page À propos). La dernière phrase est mise en avant.
   history: [
-    'HATUA Foundation a été créée en 2026, à partir d’une conviction simple : chaque jeune peut avancer lorsqu’elle reçoit les bons repères, les bonnes opportunités et l’accompagnement nécessaire.',
-    'La vision s’est construite au fil d’expériences auprès des enfants, des jeunes et des communautés, dans l’enseignement, les activités éducatives et les initiatives de terrain.',
-    'De ces expériences est née l’envie de créer un cadre qui ne se limite pas à transmettre, mais qui aide aussi à comprendre, à choisir, à développer ses capacités et à agir.',
-    'Aujourd’hui, HATUA Foundation développe des initiatives autour de l’éducation, de la jeunesse, des compétences, de l’autonomisation et du changement au sein des communautés.',
+    'HATUA Foundation est née d’un parcours personnel. Comme beaucoup de jeunes, sa fondatrice, Sublime Koyi Saley, a dû faire très tôt des choix d’orientation, entourée de conseils bienveillants mais rarement de vraies questions sur ce qu’elle voulait devenir.',
+    'De cette expérience, et de son engagement dans l’éducation et les initiatives socio-éducatives, est née une conviction : chacun mérite de découvrir toutes ses possibilités et d’être accompagné pour choisir son propre chemin.',
+    'HATUA Foundation a été créée en 2026 pour donner corps à cette conviction, avec un seul moyen d’action : l’éducation, dans toute sa largeur, de l’école à la vie des communautés.',
     'Parce que chaque transformation commence par un pas.',
   ],
 
@@ -21,24 +20,26 @@ export const site = {
   founderMessage: [
     'Je crois en une éducation qui ne se limite pas à transmettre des connaissances, mais qui aide chacun à comprendre qui il est, à faire des choix éclairés et à construire son avenir avec confiance.',
     'Je crois au pouvoir des opportunités, de l’accompagnement et des communautés qui choisissent d’investir dans leur jeunesse.',
-    'Parce qu’un avenir meilleur commence souvent par un déclic, une rencontre, une chance… et parfois simplement par un premier pas.',
+    'Informer ne suffit pas. Il faut aider chacun à transformer ce qu’il apprend en décisions et en actions.',
   ],
 
-  slogan: 'Étape après étape',
+  // Signature de la fondation et phrase qui la précise
+  slogan: 'Chaque pas compte',
+  tagline: 'L’éducation pour le développement',
 
   // Phrase courte (hero, pied de page, description SEO)
   shortMission:
-    'Permettre aux jeunes et aux communautés d’apprendre, de développer leurs capacités, d’accéder à des opportunités et de progresser durablement.',
+    'Une organisation à but non lucratif au service du développement des personnes et des communautés, avec un seul moyen d’action : l’éducation.',
 
   // Texte officiel
   mission:
-    'HATUA Foundation est une organisation à but non lucratif qui agit pour permettre aux jeunes et aux communautés d’apprendre, de développer leurs capacités, d’accéder à des opportunités et de progresser durablement.',
+    'Accompagner le développement des personnes et des communautés par des programmes éducatifs conçus avec elles, menés sur le terrain et évalués avec rigueur.',
 
-  // Texte officiel, découpé en paragraphes
+  // Vision, découpée en paragraphes
   vision: [
-    'Nous partons d’une conviction simple : le changement ne se produit pas toujours en un seul grand mouvement.',
-    'Il se construit souvent étape après étape, décision après décision, opportunité après opportunité.',
-    'C’est cette conviction qui donne tout son sens à notre slogan. HATUA Foundation veut contribuer à rendre chacun de ces pas possible.',
+    'Une société où chaque personne, à chaque âge, se développe grâce à une éducation qui l’aide à se connaître, à choisir son chemin et à faire grandir sa communauté.',
+    'Nous voulons voir grandir des enfants qui apprennent avec sens, des jeunes qui choisissent leur avenir en connaissance de cause, des adultes qui continuent de se former et des communautés qui deviennent actrices de leur propre développement.',
+    'Pour nous, une personne éduquée n’est pas seulement une personne qui sait. C’est une personne capable de se connaître, de faire des choix, de vivre avec les autres et d’agir.',
   ],
 
   nameMeaning: {
@@ -47,12 +48,12 @@ export const site = {
     meaning: 'pas, étape',
   },
 
-  // Les quatre verbes de la mission, utilisés comme « marches » dans le hero
-  steps: ['Apprendre', 'Développer ses capacités', 'Accéder aux opportunités', 'Progresser durablement'],
+  // Les quatre premiers pas de la signature, utilisés comme « marches » dans le hero
+  steps: ['Apprendre', 'Comprendre', 'Choisir', 'Agir'],
 
-  domains: ['Éducation', 'Autonomisation', 'Accompagnement psychologique', 'Développement'],
+  domains: ['Éducation', 'Orientation scolaire', 'Compétences et leadership', 'Développement communautaire', 'Recherche et impact'],
   domainsSentence:
-    'Nous intervenons dans l’éducation, l’autonomisation, l’accompagnement psychologique et le développement.',
+    'Un seul moyen d’action, l’éducation, déployé en quatre pôles : School & Life, Skills & Leadership, Community et Research & Impact.',
 
   location: {
     city: 'Kinshasa',

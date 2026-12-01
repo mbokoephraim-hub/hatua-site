@@ -11,7 +11,7 @@ export const projects: Project[] = [
     status: 'Under way · launching on 12 December 2026',
     location: 'First target: Lycée Tobongisa, Kinshasa',
     summary:
-      'The first project of the Hatua Education area, ÉCHOS invites students to become aware of the voices that shape their decisions, so they can learn to choose more freely. At Lycée Tobongisa, it supports 262 eighth-grade girls over 7 months: 4 months of support, then 3 months of follow-up.',
+      'The first project of the HATUA School & Life area, ÉCHOS invites students to become aware of the voices that shape their decisions, so they can learn to choose more freely. At Lycée Tobongisa, it supports 262 eighth-grade girls over 7 months: 4 months of support, then 3 months of follow-up.',
     image: {
       ...echosFr.image,
       alt: 'Three people, two in HATUA Foundation green T-shirts and one in a black and beige shirt, pose side by side in a room at Lycée Tobongisa',

@@ -9,31 +9,31 @@ export const site = {
   status: 'Non-profit organisation',
 
   history: [
-    'HATUA Foundation was founded in 2026, based on a simple belief: every young person can move forward when they receive the right guidance, the right opportunities and the support they need.',
-    'Its vision took shape through experiences with children, young people and communities, in teaching, educational activities and grassroots initiatives.',
-    'From these experiences grew the desire to create a framework that does not stop at passing on knowledge, but also helps people understand, choose, develop their abilities and take action.',
-    'Today, HATUA Foundation develops initiatives in education, youth, skills, empowerment and change within communities.',
+    'HATUA Foundation was born from a personal journey. Like many young people, its founder, Sublime Koyi Saley, had to make orientation choices very early, surrounded by well-meaning advice but rarely by real questions about what she wanted to become.',
+    'From this experience, and from her commitment to education and socio-educational initiatives, came a conviction: everyone deserves to discover all their possibilities and to be supported in choosing their own path.',
+    'HATUA Foundation was created in 2026 to give shape to this conviction, with a single means of action: education, in its full breadth, from school to community life.',
     'Because every transformation begins with a step.',
   ],
 
   founderMessage: [
     'I believe in an education that does not stop at passing on knowledge, but helps each person understand who they are, make informed choices and build their future with confidence.',
     'I believe in the power of opportunities, of support, and of communities that choose to invest in their young people.',
-    'Because a better future often begins with a spark, an encounter, a chance… and sometimes simply with a first step.',
+    'Informing is not enough. We must help everyone turn what they learn into decisions and actions.',
   ],
 
-  slogan: 'Step by step',
+  slogan: 'Every step counts',
+  tagline: 'Education for development',
 
   shortMission:
-    'Enabling young people and communities to learn, develop their abilities, access opportunities and make lasting progress.',
+    'A non-profit organisation dedicated to the development of people and communities, with a single means of action: education.',
 
   mission:
-    'HATUA Foundation is a non-profit organisation working to enable young people and communities to learn, develop their abilities, access opportunities and make lasting progress.',
+    'To support the development of people and communities through educational programmes designed with them, carried out in the field and rigorously evaluated.',
 
   vision: [
-    'We start from a simple belief: change does not always happen in one big leap.',
-    'It is often built step by step, decision by decision, opportunity by opportunity.',
-    'This belief is what gives our motto its full meaning. HATUA Foundation aims to help make each of these steps possible.',
+    'A society where every person, at every age, develops through an education that helps them know themselves, choose their path and help their community grow.',
+    'We want to see children who learn with meaning, young people who choose their future knowingly, adults who keep training, and communities that become actors of their own development.',
+    'For us, an educated person is not only someone who knows. It is someone capable of knowing themselves, making choices, living with others and taking action.',
   ],
 
   nameMeaning: {
@@ -42,10 +42,11 @@ export const site = {
     meaning: 'step',
   },
 
-  steps: ['Learn', 'Develop abilities', 'Access opportunities', 'Make lasting progress'],
+  steps: ['Learn', 'Understand', 'Choose', 'Act'],
 
-  domains: ['Education', 'Empowerment', 'Psychological support', 'Development'],
-  domainsSentence: 'We work in education, empowerment, psychological support and development.',
+  domains: ['Education', 'School orientation', 'Skills and leadership', 'Community development', 'Research and impact'],
+  domainsSentence:
+    'A single means of action, education, deployed through four areas: School & Life, Skills & Leadership, Community and Research & Impact.',
 
   location: {
     ...fr.location,

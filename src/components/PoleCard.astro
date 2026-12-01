@@ -13,9 +13,10 @@ const lang = getLang(Astro.currentLocale);
 const num = String(index + 1).padStart(2, '0');
 // Alternance des couleurs de la charte : baobab, miel, terre-rouge
 const tiles = [
-  'bg-primary-50 text-primary group-hover:bg-primary group-hover:text-white',
   'bg-accent/70 text-secondary group-hover:bg-accent group-hover:text-secondary',
+  'bg-primary-50 text-primary group-hover:bg-primary group-hover:text-white',
   'bg-secondary-50 text-secondary group-hover:bg-secondary group-hover:text-white',
+  'bg-primary-50 text-primary group-hover:bg-primary group-hover:text-white',
 ];
 ---
 
@@ -27,7 +28,8 @@ const tiles = [
   <span class={`relative inline-flex h-12 w-12 items-center justify-center rounded-xl transition-colors ${tiles[index % tiles.length]}`}>
     <Icon name={pole.icon} />
   </span>
-  <h3 class="relative mt-5 text-xl font-semibold">{pole.title}</h3>
+  <h3 class="relative mt-5 text-xl font-semibold">{pole.englishName}</h3>
+  <p class="relative mt-1 font-display text-sm font-semibold text-primary">{pole.tagline}</p>
   <p class="relative mt-2 flex-1 leading-relaxed text-muted">{pole.summary}</p>
   <span class="relative mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-secondary">
     {t('pole.discover', lang)}

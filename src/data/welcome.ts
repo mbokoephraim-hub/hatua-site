@@ -6,9 +6,9 @@ import type { Lang } from '../i18n';
 
 export const welcome: Record<Lang, Record<string, { title: string; text: string }>> = {
   fr: {
-    home: { title: 'Bienvenue chez HATUA !', text: 'Découvrez nos actions pour les jeunes et les communautés de Kinshasa, étape après étape.' },
-    about: { title: 'Bienvenue sur « À propos »', text: 'Notre histoire, notre vision et la signification de notre nom : faisons connaissance.' },
-    poles: { title: 'Bienvenue dans nos pôles', text: 'Sept domaines d’action pour aider chacun à avancer. Lequel vous parle le plus ?' },
+    home: { title: 'Bienvenue chez HATUA !', text: 'L’éducation pour le développement, à Kinshasa : découvrez nos quatre pôles. Chaque pas compte.' },
+    about: { title: 'Bienvenue sur « À propos »', text: 'Notre histoire, notre mission, nos principes et la signification de notre nom : faisons connaissance.' },
+    poles: { title: 'Bienvenue dans nos pôles', text: 'Quatre pôles, un même fil : l’éducation. Lequel vous parle le plus ?' },
     projects: { title: 'Bienvenue dans nos projets', text: 'Voici les initiatives que nous portons sur le terrain, à commencer par ÉCHOS.' },
     project: { title: 'Bienvenue dans ce projet', text: 'Objectifs, étapes et résultats : tout savoir sur ce projet de la fondation.' },
     articles: { title: 'Bienvenue dans nos articles', text: 'Analyses, conseils et nouvelles du terrain : bonne lecture !' },
@@ -21,9 +21,9 @@ export const welcome: Record<Lang, Record<string, { title: string; text: string 
     founder: { title: 'Bienvenue sur la page de la fondatrice', text: 'Découvrez le parcours et la vision de Sublime Koyi Saley.' },
   },
   en: {
-    home: { title: 'Welcome to HATUA!', text: 'Discover our work for young people and communities in Kinshasa, step by step.' },
+    home: { title: 'Welcome to HATUA!', text: 'Education for development, in Kinshasa: discover our four focus areas. Every step counts.' },
     about: { title: 'Welcome to “About”', text: 'Our story, our vision and the meaning of our name: let’s get to know each other.' },
-    poles: { title: 'Welcome to our focus areas', text: 'Seven areas of action to help everyone move forward. Which one speaks to you?' },
+    poles: { title: 'Welcome to our focus areas', text: 'Four focus areas, one thread: education. Which one speaks to you?' },
     projects: { title: 'Welcome to our projects', text: 'Here are the initiatives we carry out on the ground, starting with ÉCHOS.' },
     project: { title: 'Welcome to this project', text: 'Goals, steps and results: everything about this project.' },
     articles: { title: 'Welcome to our articles', text: 'Analysis, advice and news from the field: enjoy reading!' },

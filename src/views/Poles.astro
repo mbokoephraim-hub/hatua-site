@@ -13,26 +13,36 @@ const { poles, projects, site } = getContent(lang);
 const T = {
   fr: {
     title: 'Nos pôles',
-    description: `Les sept pôles d’action de ${site.name} : éducation, jeunesse, femmes, communautés, compétences, leadership, recherche et impact.`,
-    headerTitle: 'Sept pôles, une même direction',
-    headerIntro: `${site.domainsSentence} Nos actions s’organisent autour de sept pôles complémentaires.`,
+    description: `Les quatre pôles de ${site.name} : School & Life, Skills & Leadership, Community et Research & Impact. L’éducation pour le développement.`,
+    headerTitle: 'Quatre pôles, un même fil',
+    headerIntro: `${site.domainsSentence} Trois pôles d’action accompagnent les personnes à chaque étape : l’enfant à l’école, le jeune et l’adulte dans leur vie professionnelle, la communauté dans son développement. Un pôle transversal, Research & Impact, étudie les réalités éducatives, documente nos actions et mesure leurs effets.`,
     quickNav: 'Accès rapide aux pôles',
     project: 'Projet :',
-    axesTitle: 'Axes de travail envisagés',
-    axesIntro: 'Pistes d’action que ce pôle pourrait développer, étape par étape.',
+    pole: 'Pôle',
+    why: 'Pourquoi ce pôle',
+    goalsTitle: 'Ce que nous voulons accomplir',
+    domainsTitle: 'Nos domaines d’action',
+    howTitle: 'Comment nous agissons',
+    audienceTitle: 'Pour qui',
+    changesTitle: 'Les changements que nous visons',
     ctaTitle: 'Un pôle vous parle ?',
     ctaText: 'Rejoignez-nous comme bénévole ou partenaire pour faire avancer ces projets.',
     ctaEngage: 'S’engager',
   },
   en: {
     title: 'Focus areas',
-    description: `The seven focus areas of ${site.name}: education, youth, women, communities, skills, leadership, research and impact.`,
-    headerTitle: 'Seven focus areas, one direction',
-    headerIntro: `${site.domainsSentence} Our work is organised around seven complementary focus areas.`,
+    description: `The four focus areas of ${site.name}: School & Life, Skills & Leadership, Community and Research & Impact. Education for development.`,
+    headerTitle: 'Four focus areas, one thread',
+    headerIntro: `${site.domainsSentence} Three action areas support people at every stage: the child at school, young people and adults in their working life, and the community in its development. One transversal area, Research & Impact, studies educational realities, documents our actions and measures their effects.`,
     quickNav: 'Quick access to focus areas',
     project: 'Project:',
-    axesTitle: 'Planned lines of work',
-    axesIntro: 'Possible actions this area could develop, step by step.',
+    pole: 'Area',
+    why: 'Why this area',
+    goalsTitle: 'What we want to achieve',
+    domainsTitle: 'Our fields of action',
+    howTitle: 'How we work',
+    audienceTitle: 'Who it is for',
+    changesTitle: 'The changes we aim for',
     ctaTitle: 'Does an area speak to you?',
     ctaText: 'Join us as a volunteer or a partner to move these projects forward.',
     ctaEngage: 'Get involved',
@@ -54,7 +64,7 @@ const T = {
             <li>
               <a href={`#${p.id}`} class="tone-light inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition hover:bg-accent">
                 <span class="font-display text-xs font-bold text-secondary">{String(i + 1).padStart(2, '0')}</span>
-                {p.title}
+                {p.englishName}
               </a>
             </li>
           ))
@@ -67,45 +77,86 @@ const T = {
     {
       poles.map((pole, i) => {
         const related = projects.filter((pr) => pr.pole === pole.id);
-        // Alternance des couleurs de la charte pour l'icône : baobab, terre-rouge, miel
-        const tile = ['bg-primary text-white', 'bg-secondary text-accent', 'bg-accent text-secondary'][i % 3];
+        const tile = ['bg-accent text-secondary', 'bg-primary text-white', 'bg-hibiscus text-secondary-dark', 'bg-secondary text-accent'][i % 4];
+        const dark = i % 2 === 1;
         return (
-          <section id={pole.id} aria-labelledby={`${pole.id}-titre`} class:list={['scroll-mt-20 py-14 sm:py-20', i % 2 ? 'tone-blanc' : 'tone-ivoire']}>
-            <div class="container-site reveal grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
-              <div>
-                <div class="flex items-center gap-4">
-                  <span class="font-display text-5xl font-bold text-accent/60 before:content-[attr(data-num)] sm:text-6xl" data-num={String(i + 1).padStart(2, '0')} aria-hidden="true"></span>
-                  <span class={`inline-flex h-14 w-14 items-center justify-center rounded-2xl ${tile}`}>
-                    <Icon name={pole.icon} size={28} />
-                  </span>
-                </div>
-                <p class="mt-5 text-sm font-semibold tracking-wider text-secondary uppercase">{pole.englishName}</p>
-                <h2 id={`${pole.id}-titre`} class="mt-1 text-3xl font-bold sm:text-4xl">{pole.title}</h2>
-                <p class="mt-4 text-lg leading-relaxed text-muted">{pole.description}</p>
-                {related.length > 0 && (
-                  <div class="mt-6 flex flex-wrap gap-2">
-                    {related.map((pr) => (
-                      <a href={projectPath(pr.slug, lang)} class="inline-flex items-center gap-2 rounded-full bg-secondary-50 px-4 py-2 text-sm font-semibold text-secondary-dark hover:bg-secondary hover:text-white">
-                        {T.project} {pr.title} <Icon name="arrow-right" size={16} />
-                      </a>
-                    ))}
+          <section id={pole.id} aria-labelledby={`${pole.id}-titre`} class:list={['scroll-mt-20 py-14 sm:py-20', dark ? 'tone-blanc' : 'tone-ivoire']}>
+            <div class="container-site reveal">
+              <div class="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+                <div>
+                  <div class="flex items-center gap-4">
+                    <span class="font-display text-5xl font-bold text-accent/60 before:content-[attr(data-num)] sm:text-6xl" data-num={String(i + 1).padStart(2, '0')} aria-hidden="true"></span>
+                    <span class={`inline-flex h-14 w-14 items-center justify-center rounded-2xl ${tile}`}>
+                      <Icon name={pole.icon} size={28} />
+                    </span>
                   </div>
-                )}
+                  <p class="mt-5 text-sm font-semibold tracking-wider text-secondary uppercase">{T.pole} {String(i + 1).padStart(2, '0')} / {String(poles.length).padStart(2, '0')}</p>
+                  <h2 id={`${pole.id}-titre`} class="mt-1 text-3xl font-bold sm:text-4xl">{pole.englishName}</h2>
+                  <p class="mt-3 font-display text-xl font-semibold text-primary">{pole.tagline}</p>
+                  <h3 class="mt-8 text-lg font-semibold text-secondary">{pole.contextTitle}</h3>
+                  <div class="mt-3 space-y-4 text-lg leading-relaxed text-muted">
+                    {pole.context.map((p) => <p>{p}</p>)}
+                  </div>
+                  {related.length > 0 && (
+                    <div class="mt-6 flex flex-wrap gap-2">
+                      {related.map((pr) => (
+                        <a href={projectPath(pr.slug, lang)} class="inline-flex items-center gap-2 rounded-full bg-secondary-50 px-4 py-2 text-sm font-semibold text-secondary-dark hover:bg-secondary hover:text-white">
+                          {T.project} {pr.title} <Icon name="arrow-right" size={16} />
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <div class="space-y-6">
+                  <div class="rounded-3xl bg-primary p-7 text-white sm:p-9">
+                    <p class="text-xs font-bold tracking-[0.14em] text-accent uppercase">{T.why}</p>
+                    <p class="mt-3 font-display text-xl leading-snug font-semibold">{pole.why}</p>
+                  </div>
+                  <div class:list={['rounded-3xl p-7 sm:p-9', dark ? 'tone-miel' : 'tone-light shadow-sm ring-1 ring-sand']}>
+                    <h3 class="text-lg font-semibold">{T.goalsTitle}</h3>
+                    <ul class="mt-5 space-y-3.5">
+                      {pole.goals.map((a, k) => (
+                        <li class="flex gap-3">
+                          <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">{k + 1}</span>
+                          <span class="leading-relaxed">{a}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </div>
-              <div class:list={['rounded-3xl p-7 sm:p-9', i % 2 ? 'tone-miel' : 'tone-light shadow-sm ring-1 ring-sand']}>
-                <h3 class="text-lg font-semibold">{T.axesTitle}</h3>
-                <p class="mt-1 text-sm text-muted">{T.axesIntro}</p>
-                <ul class="mt-5 space-y-3.5">
-                  {pole.actions.map((a) => (
-                    <li class="flex gap-3">
-                      <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary">
-                        <Icon name="check" size={14} />
-                      </span>
-                      <span class="leading-relaxed">{a}</span>
-                    </li>
-                  ))}
-                </ul>
+
+              <h3 class="mt-14 text-2xl font-bold">{T.domainsTitle}</h3>
+              <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {pole.domains.map((d) => (
+                  <li class="card h-full !p-6">
+                    <h4 class="font-display text-lg font-semibold text-secondary">{d.title}</h4>
+                    <p class="mt-2 leading-relaxed text-muted">{d.text}</p>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="mt-10 grid gap-8 md:grid-cols-2">
+                <div>
+                  <h3 class="text-sm font-bold tracking-[0.14em] text-secondary uppercase">{T.howTitle}</h3>
+                  <ul class="mt-4 space-y-2.5">
+                    {pole.how.map((x) => (<li class="flex gap-3 leading-relaxed"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-hibiscus"></span>{x}</li>))}
+                  </ul>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold tracking-[0.14em] text-secondary uppercase">{T.audienceTitle}</h3>
+                  <ul class="mt-4 space-y-2.5">
+                    {pole.audience.map((x) => (<li class="flex gap-3 leading-relaxed"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary"></span>{x}</li>))}
+                  </ul>
+                </div>
               </div>
+
+              <h3 class="mt-10 text-sm font-bold tracking-[0.14em] text-secondary uppercase">{T.changesTitle}</h3>
+              <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {pole.changes.map((x) => (<li class="rounded-2xl border-l-4 border-hibiscus bg-secondary-50 p-4 font-semibold text-secondary-dark">{x}</li>))}
+              </ul>
+
+              <p class="mt-10 rounded-2xl border-l-4 border-hibiscus bg-secondary-50/70 p-6 font-display text-lg font-semibold text-secondary sm:text-xl">{pole.quote}</p>
             </div>
           </section>
         );

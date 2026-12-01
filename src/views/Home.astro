@@ -25,11 +25,11 @@ const news = latest[0] ? { title: latest[0].data.title, href: articlePath(articl
 const T = {
   fr: {
     convictionEyebrow: 'Notre conviction',
-    convictionTitle: 'Étape après étape',
-    meaning: `signifie ${quote(site.nameMeaning.meaning, lang)} en ${site.nameMeaning.language}. Un nom qui dit tout de notre façon d’agir.`,
+    convictionTitle: 'Chaque pas compte',
+    meaning: `signifie ${quote(site.nameMeaning.meaning, lang)} en ${site.nameMeaning.language}. Ce nom résume notre conviction : une trajectoire ne change pas en un seul grand mouvement. Elle se construit pas après pas, apprentissage après apprentissage, décision après décision.`,
     whoWeAre: 'Qui sommes-nous',
     polesEyebrow: 'Nos pôles',
-    polesTitle: 'Sept pôles pour avancer ensemble',
+    polesTitle: 'Quatre pôles, un même fil',
     allPoles: 'Tous les pôles',
     poleCtaTitle: 'Un pôle vous parle ?',
     poleCtaText: 'Engagez-vous à nos côtés comme bénévole ou partenaire.',
@@ -41,11 +41,11 @@ const T = {
   },
   en: {
     convictionEyebrow: 'Our belief',
-    convictionTitle: 'Step by step',
-    meaning: `means ${quote(site.nameMeaning.meaning, lang)} in ${site.nameMeaning.language}. A name that says everything about the way we work.`,
+    convictionTitle: 'Every step counts',
+    meaning: `means ${quote(site.nameMeaning.meaning, lang)} in ${site.nameMeaning.language}. This name sums up our conviction: a path does not change in one big leap. It is built step by step, learning after learning, decision after decision.`,
     whoWeAre: 'Who we are',
     polesEyebrow: 'Focus areas',
-    polesTitle: 'Seven focus areas to move forward together',
+    polesTitle: 'Four focus areas, one thread',
     allPoles: 'All focus areas',
     poleCtaTitle: 'Does an area speak to you?',
     poleCtaText: 'Join us as a volunteer or a partner.',
@@ -72,7 +72,7 @@ const T = {
           {site.nameAlt.split(' ')[0]}<br />
           <span class="text-secondary">Foundation</span>
         </h1>
-        <p class="mt-5 font-display text-2xl font-semibold text-primary sm:text-3xl">{site.slogan}</p>
+        <p class="mt-5 font-display text-2xl font-semibold text-primary sm:text-3xl">{site.tagline}</p>
         <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">{site.shortMission}</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href={path('poles', lang)} class="btn btn-green">{tr('cta.discover')} <Icon name="arrow-right" size={18} /></a>
@@ -110,7 +110,7 @@ const T = {
     <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
       <SectionTitle number="01" eyebrow={T.convictionEyebrow} title={T.convictionTitle} id="conviction">
         <p class="mt-5 text-muted">
-          <em class="font-display font-semibold text-eyebrow not-italic">{quote(site.nameMeaning.word, lang)}</em>
+          <em class="font-display font-semibold text-eyebrow not-italic">{quote(site.nameMeaning.word, lang)}</em>{' '}
           {T.meaning}
         </p>
         <a href={path('about', lang)} class="mt-6 inline-flex items-center gap-1.5 font-semibold text-link hover:underline">
@@ -140,10 +140,10 @@ const T = {
         <SectionTitle number="02" eyebrow={T.polesEyebrow} title={T.polesTitle} intro={site.domainsSentence} id="poles-titre" />
         <a href={path('poles', lang)} class="btn btn-outline shrink-0 self-start md:self-auto">{T.allPoles}</a>
       </div>
-      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {poles.map((pole, i) => <li><PoleCard pole={pole} index={i} /></li>)}
-        <li class="reveal">
-          <a href={path('engage', lang)} class="group flex h-full min-h-56 flex-col justify-between rounded-2xl bg-secondary p-6 text-white transition hover:-translate-y-1 hover:bg-secondary-dark">
+        <li class="reveal sm:col-span-2 lg:col-span-4">
+          <a href={path('engage', lang)} class="group flex h-full min-h-40 flex-col justify-between rounded-2xl bg-secondary p-6 text-white transition hover:-translate-y-1 hover:bg-secondary-dark">
             <span class="step-line" aria-hidden="true"><span class="!bg-white/50"></span><span class="!bg-white/75"></span><span class="!bg-white"></span></span>
             <span>
               <span class="block font-display text-xl font-semibold">{T.poleCtaTitle}</span>

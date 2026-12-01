@@ -8,50 +8,54 @@ import { getLang, path, quote } from '../i18n';
 import { url } from '../utils/url';
 
 const lang = getLang(Astro.currentLocale);
-const { site, values, images } = getContent(lang);
+const { site, values, images, profile } = getContent(lang);
 
 const T = {
   fr: {
     title: 'À propos',
-    description: `Découvrez ${site.name} : le sens de son nom, sa mission, sa vision et ses valeurs.`,
-    headerTitle: 'Avancer, un pas après l’autre',
-    headerIntro: `${site.name} est une ${site.status.toLowerCase()} basée à ${site.location.city}, fondée par ${site.founder}.`,
+    description: `Découvrez ${site.name} : l’éducation pour le développement, le sens de son nom, sa mission, sa vision, ses principes et sa manière d’agir.`,
+    headerTitle: 'L’éducation pour le développement',
+    headerIntro: `${site.name} est une ${site.status.toLowerCase()} basée à ${site.location.city}, fondée par ${site.founder}. Notre moyen d’action est unique : l’éducation.`,
     nameEyebrow: 'Notre nom',
     nameTitle: 'Hatua : le pas, l’étape',
     name1a: `En ${site.nameMeaning.language},`,
-    name1b: `veut dire ${quote(site.nameMeaning.meaning, lang)}. Ce mot résume notre manière de voir le changement : il ne se décrète pas, il se construit.`,
-    name2: 'Un jeune qui ose poser une question, une femme qui suit sa première formation, une communauté qui se réunit pour chercher des solutions : chacun de ces pas compte. Notre rôle est de les rendre possibles.',
+    name1b: `veut dire ${quote(site.nameMeaning.meaning, lang)}. Ce nom résume notre conviction : une trajectoire ne change pas en un seul grand mouvement. Elle se construit pas après pas, apprentissage après apprentissage, décision après décision.`,
+    name2: profile.who.lead,
     history: 'Notre histoire',
     caption: `${site.founder}, fondatrice de ${site.name}`,
     mission: 'Notre mission',
     vision: 'Notre vision',
-    valuesEyebrow: 'Nos valeurs',
-    valuesTitle: 'Ce qui guide chacun de nos pas',
-    valuesIntro: 'Cinq repères pour agir avec justesse, aux côtés des jeunes et des communautés.',
+    valuesEyebrow: 'Nos principes',
+    valuesTitle: profile.principles.title,
+    valuesIntro: profile.principles.lead,
     founderEyebrow: 'Le mot de la fondatrice',
     founderRole: `Fondatrice de ${site.name}`,
+    signatureEyebrow: 'Notre signature',
+    concretely: profile.commit.title,
     ctaPoles: 'Découvrir nos pôles',
     ctaEngage: 'S’engager avec nous',
   },
   en: {
     title: 'About',
-    description: `Discover ${site.name}: the meaning of its name, its mission, its vision and its values.`,
-    headerTitle: 'Moving forward, one step at a time',
-    headerIntro: `${site.name} is a ${site.status.toLowerCase()} based in ${site.location.city}, founded by ${site.founder}.`,
+    description: `Discover ${site.name}: education for development, the meaning of its name, its mission, its vision, its principles and the way it works.`,
+    headerTitle: 'Education for development',
+    headerIntro: `${site.name} is a ${site.status.toLowerCase()} based in ${site.location.city}, founded by ${site.founder}. Our means of action is unique: education.`,
     nameEyebrow: 'Our name',
     nameTitle: 'Hatua: the step',
     name1a: `In ${site.nameMeaning.language},`,
-    name1b: `means ${quote(site.nameMeaning.meaning, lang)}. This word sums up how we see change: it cannot be decreed, it has to be built.`,
-    name2: 'A young person who dares to ask a question, a woman attending her first training, a community coming together to find solutions: each of these steps counts. Our role is to make them possible.',
+    name1b: `means ${quote(site.nameMeaning.meaning, lang)}. This name sums up our conviction: a path does not change in one big leap. It is built step by step, learning after learning, decision after decision.`,
+    name2: profile.who.lead,
     history: 'Our story',
     caption: `${site.founder}, founder of ${site.name}`,
     mission: 'Our mission',
     vision: 'Our vision',
-    valuesEyebrow: 'Our values',
-    valuesTitle: 'What guides each of our steps',
-    valuesIntro: 'Five guiding principles for acting rightly, alongside young people and communities.',
+    valuesEyebrow: 'Our principles',
+    valuesTitle: profile.principles.title,
+    valuesIntro: profile.principles.lead,
     founderEyebrow: 'A word from the founder',
     founderRole: `Founder of ${site.name}`,
+    signatureEyebrow: 'Our signature',
+    concretely: profile.commit.title,
     ctaPoles: 'Explore our focus areas',
     ctaEngage: 'Get involved with us',
   },
@@ -71,6 +75,7 @@ const T = {
             {T.name1a} <strong class="text-primary">{site.nameMeaning.word.toLowerCase()}</strong> {T.name1b}
           </p>
           <p>{T.name2}</p>
+          {profile.who.paragraphs.map((p) => <p>{p}</p>)}
         </div>
         <div class="reveal mt-10 border-l-2 border-secondary pl-6">
           <h3 class="text-xl font-semibold">{T.history}</h3>
@@ -117,16 +122,117 @@ const T = {
     </div>
   </section>
 
-  <!-- Valeurs -->
+  <!-- Notre signature : les pas -->
+  <section class="section tone-terre" aria-labelledby="signature">
+    <div class="container-site">
+      <SectionTitle number="02" eyebrow={T.signatureEyebrow} title={profile.signature} id="signature" />
+      <ol class="mt-10 grid grid-cols-2 items-end gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        {
+          profile.steps.map((st, i) => (
+            <li class={`reveal reveal-delay-${(i % 3) + 1} flex flex-col justify-end rounded-2xl p-4 ${['bg-accent text-secondary-dark', 'bg-hibiscus/80 text-secondary-dark', 'bg-hibiscus text-secondary-dark', 'bg-primary-light text-white', 'bg-primary text-white', 'bg-accent text-secondary-dark'][i]}`} style={`min-height:${6 + i * 1.1}rem`}>
+              <span class="text-xs font-bold tracking-[0.14em] uppercase opacity-80">{lang === 'fr' ? 'Pas' : 'Step'} {st.n}</span>
+              <span class="mt-1 font-display text-lg leading-tight font-bold">{st.label}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <ul class="mt-10 grid gap-x-8 gap-y-3 md:grid-cols-2">
+        {profile.commit.items.map((x) => (<li class="reveal flex gap-3 leading-relaxed"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-hibiscus"></span>{x}</li>))}
+      </ul>
+      <p class="mt-2 text-sm font-semibold tracking-wide text-eyebrow uppercase" aria-hidden="true"></p>
+    </div>
+  </section>
+
+  <!-- Pourquoi l'éducation -->
+  <section class="section tone-ivoire" aria-labelledby="pourquoi">
+    <div class="container-site">
+      <SectionTitle number="03" eyebrow={profile.why.title} title={profile.why.lead} id="pourquoi" />
+      <div class="reveal prose-hatua mt-8 grid gap-6 text-lg leading-relaxed text-ink md:grid-cols-2">
+        {profile.why.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+      <h3 class="mt-12 text-sm font-bold tracking-[0.14em] text-secondary uppercase">{profile.why.observeTitle}</h3>
+      <ul class="mt-5 grid gap-5 md:grid-cols-3">
+        {profile.why.observations.map((o, i) => (
+          <li class={`card reveal reveal-delay-${i + 1}`}>
+            <h4 class="font-display text-lg font-semibold text-secondary">{o.title}</h4>
+            <p class="mt-2 leading-relaxed text-muted">{o.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="reveal mt-10 rounded-2xl border-l-4 border-hibiscus bg-secondary-50/70 p-6 font-display text-lg font-semibold text-secondary sm:text-xl">{profile.why.callout}</p>
+    </div>
+  </section>
+
+  <!-- Une éducation transversale -->
+  <section class="section tone-baobab" aria-labelledby="transversale">
+    <div class="container-site">
+      <SectionTitle number="04" eyebrow={profile.transversal.title} title={profile.transversal.dimensionsTitle} intro={profile.transversal.lead} id="transversale" />
+      <h3 class="mt-10 text-sm font-bold tracking-[0.14em] uppercase">{profile.transversal.publicsTitle}</h3>
+      <ul class="mt-5 grid gap-5 md:grid-cols-3">
+        {profile.transversal.publics.map((p, i) => (
+          <li class={`reveal reveal-delay-${i + 1} rounded-2xl p-6 ${['bg-accent text-secondary-dark', 'bg-hibiscus text-secondary-dark', 'bg-primary-light text-white ring-1 ring-white/20'][i]}`}>
+            <h4 class="font-display text-xl font-bold">{p.title}</h4>
+            <p class="mt-2 leading-relaxed">{p.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="reveal mt-8 max-w-4xl text-lg leading-relaxed">{profile.transversal.note}</p>
+      <p class="reveal mt-8 max-w-4xl text-lg leading-relaxed">{profile.transversal.dimensionsLead}</p>
+      <ol class="mt-8 grid gap-5 sm:grid-cols-2">
+        {profile.transversal.dimensions.map((d, i) => (
+          <li class={`card reveal reveal-delay-${(i % 2) + 1}`}>
+            <span class="font-display text-sm font-bold text-secondary">{d.n}</span>
+            <h4 class="mt-1 text-xl font-semibold">{d.title}</h4>
+            <p class="text-sm font-semibold text-primary">{d.sub}</p>
+            <p class="mt-3 leading-relaxed text-muted">{d.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="reveal mt-10 font-display text-xl font-semibold text-accent">{profile.transversal.callout}</p>
+    </div>
+  </section>
+
+  <!-- Nos fils rouges -->
+  <section class="section tone-blanc" aria-labelledby="fils">
+    <div class="container-site">
+      <SectionTitle number="05" eyebrow={profile.threads.title} title={profile.threads.lead} id="fils" />
+      <ol class="mt-10 grid gap-5 md:grid-cols-3">
+        {profile.threads.items.map((it, i) => (
+          <li class={`card reveal reveal-delay-${i + 1} relative`}>
+            <span class="font-display text-5xl font-bold text-accent">{i + 1}</span>
+            <h3 class="mt-2 text-xl font-semibold text-secondary">{it.title}</h3>
+            <p class="mt-2 leading-relaxed text-muted">{it.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="reveal mt-8 rounded-2xl bg-secondary-50 p-6">
+        <p class="text-sm font-bold tracking-[0.14em] text-secondary uppercase">{profile.threads.exampleTitle}</p>
+        <p class="mt-2 text-lg leading-relaxed">{profile.threads.example}</p>
+      </div>
+      <p class="reveal mt-8 font-display text-xl font-semibold text-secondary">{profile.threads.callout}</p>
+    </div>
+  </section>
+
+  <!-- Notre manière d'agir -->
+  <section class="section tone-ivoire" aria-labelledby="maniere">
+    <div class="container-site">
+      <SectionTitle number="06" eyebrow={profile.approach.title} title={profile.approach.lead} id="maniere" />
+      <ol class="mt-10 space-y-3">
+        {profile.approach.steps.map((st, i) => (
+          <li class="reveal flex items-start gap-5 rounded-2xl bg-white p-5 ring-1 ring-sand" style={`margin-left:${i * 0.9}rem`}>
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary font-display font-bold text-white">{i + 1}</span>
+            <span><strong class="block font-display text-lg text-secondary">{st.title}</strong><span class="text-muted">{st.text}</span></span>
+          </li>
+        ))}
+      </ol>
+      <p class="reveal mt-8 font-display text-xl font-semibold text-secondary">{profile.approach.callout}</p>
+    </div>
+  </section>
+
+  <!-- Nos principes -->
   <section class="section tone-baobab" aria-labelledby="valeurs">
     <div class="container-site">
-      <SectionTitle
-        number="02"
-        eyebrow={T.valuesEyebrow}
-        title={T.valuesTitle}
-        intro={T.valuesIntro}
-        id="valeurs"
-      />
+      <SectionTitle number="07" eyebrow={T.valuesEyebrow} title={T.valuesTitle} intro={T.valuesIntro} id="valeurs" />
       <ol class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {
           values.map((v, i) => (
@@ -141,14 +247,69 @@ const T = {
     </div>
   </section>
 
-  <!-- Mot de la fondatrice -->
-  <section class="section tone-blanc" aria-labelledby="fondatrice">
+  <!-- Notre approche de l'impact -->
+  <section class="section tone-miel" aria-labelledby="impact">
     <div class="container-site">
-      <div class="reveal mx-auto max-w-3xl">
-        <SectionTitle number="03" eyebrow={T.founderEyebrow} title={site.founder} id="fondatrice" />
-        <figure class="relative mt-8 overflow-hidden rounded-3xl bg-cream p-8 ring-1 ring-sand sm:p-12">
+      <SectionTitle number="08" eyebrow={profile.impact.title} title={profile.impact.callout} id="impact" />
+      <p class="reveal mt-6 max-w-4xl text-lg leading-relaxed">{profile.impact.lead}</p>
+      <ol class="mt-10 space-y-3">
+        {profile.impact.levels.map((l, i) => (
+          <li class="reveal flex flex-wrap items-center gap-x-6 gap-y-1">
+            <span class={`rounded-xl px-4 py-3 font-display font-bold ${['bg-white text-secondary', 'bg-hibiscus/70 text-secondary-dark', 'bg-hibiscus text-secondary-dark', 'bg-primary-light text-white', 'bg-primary text-white', 'bg-secondary text-accent'][i]}`} style={`min-width:${9 + i * 1.6}rem`}>{l.title}</span>
+            <span class="text-lg">{l.question}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Ce qui nous distingue -->
+  <section class="section tone-blanc" aria-labelledby="distingue">
+    <div class="container-site">
+      <SectionTitle number="09" eyebrow={profile.distinct.title} title={profile.distinct.lead} id="distingue" />
+      <ol class="mt-10 divide-y divide-sand">
+        {profile.distinct.items.map((d, i) => (
+          <li class="reveal grid gap-2 py-5 sm:grid-cols-[4rem_1fr] sm:gap-6">
+            <span class="font-display text-3xl font-bold text-hibiscus">{String(i + 1).padStart(2, '0')}</span>
+            <span><strong class="block font-display text-xl text-secondary">{d.title}</strong><span class="mt-1 block leading-relaxed text-muted">{d.text}</span></span>
+          </li>
+        ))}
+      </ol>
+      <p class="reveal mt-8 rounded-2xl bg-secondary p-6 text-center font-display text-xl font-semibold text-accent">{profile.distinct.callout}</p>
+    </div>
+  </section>
+
+  <!-- Publics et partenaires -->
+  <section class="section tone-ivoire" aria-labelledby="publics">
+    <div class="container-site grid gap-12 lg:grid-cols-2">
+      <div>
+        <SectionTitle number="10" eyebrow={profile.audiences.publicsTitle} title={profile.audiences.publicsLead} id="publics" />
+        <div class="mt-8 space-y-6">
+          {profile.audiences.groups.map((g) => (
+            <div class="reveal">
+              <h3 class="text-sm font-bold tracking-[0.14em] text-secondary uppercase">{g.title}</h3>
+              <ul class="mt-3 space-y-2">{g.items.map((x) => (<li class="flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-hibiscus"></span>{x}</li>))}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div>
+        <h2 class="text-3xl font-bold">{profile.audiences.partnersTitle}</h2>
+        <p class="mt-3 text-lg text-muted">{profile.audiences.partnersLead}</p>
+        <ul class="mt-6 space-y-2.5">{profile.audiences.partners.map((x) => (<li class="reveal flex gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary"></span>{x}</li>))}</ul>
+        <p class="reveal mt-8 rounded-2xl bg-secondary p-6 leading-relaxed text-white">{profile.audiences.callout}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- La fondatrice et notre ambition -->
+  <section class="section tone-blanc" aria-labelledby="fondatrice">
+    <div class="container-site grid gap-12 lg:grid-cols-2">
+      <div class="reveal">
+        <SectionTitle number="11" eyebrow={T.founderEyebrow} title={site.founder} id="fondatrice" />
+        <figure class="relative mt-8 overflow-hidden rounded-3xl bg-cream p-8 ring-1 ring-sand sm:p-10">
           <span class="pointer-events-none absolute top-4 left-6 font-display text-[6rem] leading-[0.8] text-accent select-none" aria-hidden="true">“</span>
-          <blockquote class="relative mt-10 space-y-5 font-display text-lg leading-relaxed text-ink sm:text-xl">
+          <blockquote class="relative mt-10 space-y-5 font-display text-lg leading-relaxed text-ink">
             {site.founderMessage.map((p, i) => <p class:list={[i === site.founderMessage.length - 1 && 'font-semibold text-secondary']}>{p}</p>)}
           </blockquote>
           <figcaption class="relative mt-8 flex items-center gap-4">
@@ -159,6 +320,13 @@ const T = {
             </span>
           </figcaption>
         </figure>
+      </div>
+      <div class="reveal">
+        <h2 class="text-3xl font-bold">{profile.ambition.title}</h2>
+        <p class="mt-3 text-lg text-muted">{profile.ambition.lead}</p>
+        <ul class="mt-6 space-y-3">
+          {profile.ambition.items.map((x) => (<li class="flex gap-3 leading-relaxed"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-hibiscus"></span>{x}</li>))}
+        </ul>
       </div>
     </div>
   </section>

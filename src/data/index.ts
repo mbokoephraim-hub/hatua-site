@@ -9,6 +9,8 @@ import { poles as polesFr } from './poles';
 import { poles as polesEn } from './en/poles';
 import { values as valuesFr } from './values';
 import { values as valuesEn } from './en/values';
+import { profile as profileFr } from './profile';
+import { profile as profileEn } from './en/profile';
 import { projects as projectsFr } from './projects';
 import { projects as projectsEn } from './en/projects';
 import { engage as engageFr } from './engage';
@@ -21,8 +23,8 @@ import { fondatrice as fondatriceFr } from './fondatrice';
 import { fondatrice as fondatriceEn } from './en/fondatrice';
 
 const content = {
-  fr: { site: siteFr, poles: polesFr, values: valuesFr, projects: projectsFr, engage: engageFr, forms: formsFr, images: imagesFr, fondatrice: fondatriceFr },
-  en: { site: siteEn, poles: polesEn, values: valuesEn, projects: projectsEn, engage: engageEn, forms: formsEn, images: imagesEn, fondatrice: fondatriceEn },
+  fr: { site: siteFr, poles: polesFr, values: valuesFr, profile: profileFr, projects: projectsFr, engage: engageFr, forms: formsFr, images: imagesFr, fondatrice: fondatriceFr },
+  en: { site: siteEn, poles: polesEn, values: valuesEn, profile: profileEn, projects: projectsEn, engage: engageEn, forms: formsEn, images: imagesEn, fondatrice: fondatriceEn },
 };
 
 export function getContent(lang: Lang) {
