@@ -6,13 +6,13 @@
 const founderAlt = 'Portrait de Sublime Koyi, fondatrice de Hatua Foundation, souriante, en veste noire';
 
 export const images = {
-  // Page À propos. En attendant une photo d'équipe : portrait de la fondatrice.
+  // Page À propos : photo de l'équipe au Lycée Tobongisa (24 novembre 2026)
   about: {
-    src: '/images/fondatrice.webp',
-    srcSmall: '/images/fondatrice-640.webp',
-    width: 1200,
-    height: 1261,
-    alt: founderAlt,
+    src: '/images/a-propos-equipe.webp',
+    srcSmall: '/images/a-propos-equipe-640.webp',
+    width: 1080,
+    height: 720,
+    alt: 'Trois membres de HATUA Foundation en tee-shirt vert, souriants, les mains ouvertes en forme de marche, devant le mur peint du Lycée Tobongisa',
   },
   // Page S'engager (section Bénévolat) : portrait de la fondatrice, en attendant une photo d'atelier.
   engage: {
