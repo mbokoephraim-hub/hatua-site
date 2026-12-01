@@ -31,6 +31,8 @@ The girls showed their interest in the initiative, notably through their attenti
 
 An encouraging first sign for HATUA Foundation, which wants to place listening, participation and the students’ own experience at the centre of its educational approach.
 
+<figure><img src="/images/articles/echos-sensibilisation/classe-mains-levees.webp" alt="Students in white and blue uniforms raise their hands in a classroom, some holding sheets of paper" width="1080" height="720" decoding="async"><figcaption>Raised hands to ask questions and take part.</figcaption></figure>
+
 At this age, choosing a track can raise many questions. Between family expectations, teachers’ advice, friends’ influence and personal aspirations, teenagers must gradually learn to recognise what guides their decisions.
 
 This is precisely the reflection that will guide the programme’s first session, scheduled for **Saturday 12 December 2026**, under the theme: “Who influences my choices?”
@@ -40,6 +42,8 @@ This is precisely the reflection that will guide the programme’s first session
 ## Parents also involved in the approach
 
 This awareness session was also an opportunity to hand the students the notices intended for their parents, previously signed and stamped by the school’s discipline office.
+
+<figure><img src="/images/articles/echos-sensibilisation/communique-parents.webp" alt="A HATUA Foundation team member, notice in hand, speaks in front of the school’s painted wall" width="1080" height="720" decoding="async"><figcaption>The HATUA Foundation team with the notice intended for parents.</figcaption></figure>
 
 <figure><img src="/images/articles/echos-sensibilisation/lecture-communique.webp" alt="A student in uniform reads a notice carefully at her desk, her hand against her temple" width="1600" height="1067" decoding="async"><figcaption>A student reads the notice intended for her parents.</figcaption></figure>
 
@@ -56,6 +60,10 @@ The aim is to gradually help the girls better understand their possibilities, de
 For HATUA Foundation, this first awareness session is therefore much more than an organisational step. It marks the beginning of a direct relationship with the students, whose concerns and expectations will help guide the rest of the programme.
 
 <figure><img src="/images/articles/echos-sensibilisation/equipe-lycee.webp" alt="Three HATUA Foundation members in green T-shirts give a thumbs up in front of the painted wall of Lycée Tobongisa" width="1600" height="1067" decoding="async"><figcaption>The HATUA Foundation team in front of Lycée Tobongisa.</figcaption></figure>
+
+<figure><img src="/images/articles/echos-sensibilisation/equipe-bras-croises.webp" alt="Three HATUA Foundation members in green T-shirts, arms crossed, in front of the painted wall of Lycée Tobongisa" width="1080" height="720" decoding="async"><figcaption>A team committed alongside the students.</figcaption></figure>
+
+<figure><img src="/images/articles/echos-sensibilisation/equipe-geste.webp" alt="Three HATUA Foundation members in green T-shirts, smiling, hands open in a step shape, in front of the school wall" width="1080" height="720" decoding="async"><figcaption>Every step counts.</figcaption></figure>
 
 With the partnership signed, it is now time for the first meetings. Because before supporting a young girl in her choices, one must first start by listening to her.
 

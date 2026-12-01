@@ -31,6 +31,8 @@ Les jeunes filles ont manifesté leur intérêt pour cette initiative, notamment
 
 Un premier signe encourageant pour HATUA Foundation, qui souhaite placer l’écoute, la participation et l’expérience des élèves au centre de sa démarche éducative.
 
+<figure><img src="/images/articles/echos-sensibilisation/classe-mains-levees.webp" alt="Des élèves en uniforme blanc et bleu lèvent la main dans une salle de classe, certaines tenant des feuilles" width="1080" height="720" decoding="async"><figcaption>Des mains levées pour poser des questions et participer.</figcaption></figure>
+
 À cet âge, choisir une section peut être source d’interrogations. Entre les attentes de la famille, les conseils des enseignants, l’influence des amies et les aspirations personnelles, les adolescentes doivent progressivement apprendre à reconnaître les éléments qui orientent leurs décisions.
 
 C’est précisément cette réflexion qui guidera la première intervention du programme, prévue le **samedi 12 décembre 2026**, autour du thème : « Qui influence mes choix ? »
@@ -40,6 +42,8 @@ C’est précisément cette réflexion qui guidera la première intervention du 
 ## Les parents également associés à la démarche
 
 Cette sensibilisation a aussi été l’occasion de remettre aux élèves les communiqués destinés à leurs parents, préalablement visés et cachetés par la direction de discipline du lycée.
+
+<figure><img src="/images/articles/echos-sensibilisation/communique-parents.webp" alt="Un membre de l’équipe de HATUA Foundation, un communiqué à la main, s’exprime devant le mur peint du lycée" width="1080" height="720" decoding="async"><figcaption>L’équipe de HATUA Foundation avec le communiqué destiné aux parents.</figcaption></figure>
 
 <figure><img src="/images/articles/echos-sensibilisation/lecture-communique.webp" alt="Une élève en uniforme lit attentivement un communiqué, la main contre la tempe, à son pupitre" width="1600" height="1067" decoding="async"><figcaption>Une élève découvre le communiqué destiné à ses parents.</figcaption></figure>
 
@@ -56,6 +60,10 @@ L’objectif est d’aider progressivement les jeunes filles à mieux comprendre
 Pour HATUA Foundation, cette première sensibilisation représente donc bien plus qu’une étape organisationnelle. Elle marque le début d’une relation directe avec les élèves, dont les préoccupations et les attentes contribueront à orienter la suite du programme.
 
 <figure><img src="/images/articles/echos-sensibilisation/equipe-lycee.webp" alt="Trois membres de HATUA Foundation en tee-shirt vert lèvent le pouce devant le mur peint du Lycée Tobongisa" width="1600" height="1067" decoding="async"><figcaption>L’équipe de HATUA Foundation devant le Lycée Tobongisa.</figcaption></figure>
+
+<figure><img src="/images/articles/echos-sensibilisation/equipe-bras-croises.webp" alt="Trois membres de HATUA Foundation en tee-shirt vert, les bras croisés, devant le mur peint du Lycée Tobongisa" width="1080" height="720" decoding="async"><figcaption>Une équipe engagée aux côtés des élèves.</figcaption></figure>
+
+<figure><img src="/images/articles/echos-sensibilisation/equipe-geste.webp" alt="Trois membres de HATUA Foundation en tee-shirt vert, souriants, les mains ouvertes en forme de marche, devant le mur du lycée" width="1080" height="720" decoding="async"><figcaption>Chaque pas compte.</figcaption></figure>
 
 Après la signature du partenariat, place désormais aux premières rencontres. Car avant d’accompagner une jeune fille dans ses choix, encore faut-il commencer par l’écouter.
 
