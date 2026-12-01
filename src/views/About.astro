@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import Icon from '../components/Icon.astro';
+import SectionPhoto from '../components/SectionPhoto.astro';
 import { getContent } from '../data';
 import { getLang, path, quote } from '../i18n';
 import { url } from '../utils/url';
@@ -155,6 +156,7 @@ const photos = [
       </ul>
       <p class="mt-2 text-sm font-semibold tracking-wide text-eyebrow uppercase" aria-hidden="true"></p>
     </div>
+    <SectionPhoto src="/images/a-propos/signature.webp" pos="50% 45%" alt={lang === 'fr' ? "Trois membres de HATUA Foundation en tee-shirt vert lèvent le pouce devant le mur peint du Lycée Tobongisa" : "Three HATUA Foundation members in green T-shirts give a thumbs up in front of the painted wall of Lycée Tobongisa"} />
   </section>
 
   <!-- Pourquoi l'éducation -->
@@ -175,6 +177,7 @@ const photos = [
       </ul>
       <p class="reveal mt-10 rounded-2xl border-l-4 border-hibiscus bg-secondary-50/70 p-6 font-display text-lg font-semibold text-secondary sm:text-xl">{profile.why.callout}</p>
     </div>
+    <SectionPhoto src="/images/a-propos/pourquoi.webp" pos="50% 30%" alt={lang === 'fr' ? "Un membre de HATUA Foundation s’adresse aux élèves en classe, devant un tableau" : "A HATUA Foundation team member addresses students in class, in front of a blackboard"} />
   </section>
 
   <!-- Une éducation transversale -->
@@ -204,6 +207,7 @@ const photos = [
       </ol>
       <p class="reveal mt-10 font-display text-xl font-semibold text-accent">{profile.transversal.callout}</p>
     </div>
+    <SectionPhoto src="/images/a-propos/transversale.webp" pos="50% 35%" alt={lang === 'fr' ? "Un animateur debout au milieu d’une classe, entouré d’élèves qui lèvent la main en tenant des feuilles" : "A facilitator standing in the middle of a classroom, surrounded by students raising their hands and holding sheets of paper"} />
   </section>
 
   <!-- Nos fils rouges -->
@@ -225,6 +229,7 @@ const photos = [
       </div>
       <p class="reveal mt-8 font-display text-xl font-semibold text-secondary">{profile.threads.callout}</p>
     </div>
+    <SectionPhoto src="/images/a-propos/fils-rouges.webp" pos="50% 30%" alt={lang === 'fr' ? "Un animateur de HATUA Foundation en tee-shirt vert explique devant un tableau de français" : "A HATUA Foundation facilitator in a green T-shirt explains in front of a French-lesson blackboard"} />
   </section>
 
   <!-- Notre manière d'agir -->
@@ -241,6 +246,7 @@ const photos = [
       </ol>
       <p class="reveal mt-8 font-display text-xl font-semibold text-secondary">{profile.approach.callout}</p>
     </div>
+    <SectionPhoto src="/images/a-propos/maniere.webp" pos="25% 35%" alt={lang === 'fr' ? "Une jeune femme de HATUA Foundation se penche vers des élèves pour leur remettre un document" : "A young HATUA Foundation woman leans toward students to hand them a document"} />
   </section>
 
   <!-- Nos principes -->
@@ -259,6 +265,7 @@ const photos = [
         }
       </ol>
     </div>
+    <SectionPhoto src="/images/a-propos/principes.webp" pos="50% 40%" alt={lang === 'fr' ? "Des élèves en uniforme blanc et bleu lèvent la main dans une salle de classe" : "Students in white and blue uniforms raise their hands in a classroom"} />
   </section>
 
   <!-- Notre approche de l'impact -->
@@ -275,6 +282,7 @@ const photos = [
         ))}
       </ol>
     </div>
+    <SectionPhoto src="/images/a-propos/impact.webp" pos="50% 40%" alt={lang === 'fr' ? "Un membre de HATUA Foundation, un papier à la main, échange avec les élèves" : "A HATUA Foundation team member, paper in hand, talks with students"} />
   </section>
 
   <!-- Ce qui nous distingue -->
@@ -291,6 +299,7 @@ const photos = [
       </ol>
       <p class="reveal mt-8 rounded-2xl bg-secondary p-6 text-center font-display text-xl font-semibold text-accent">{profile.distinct.callout}</p>
     </div>
+    <SectionPhoto src="/images/a-propos/distingue.webp" pos="50% 30%" alt={lang === 'fr' ? "Un membre de HATUA Foundation présente le programme ÉCHOS aux élèves devant le tableau" : "A HATUA Foundation team member presents the ÉCHOS programme to students in front of the blackboard"} />
   </section>
 
   <!-- Publics et partenaires -->
@@ -314,6 +323,7 @@ const photos = [
         <p class="reveal mt-8 rounded-2xl bg-secondary p-6 leading-relaxed text-white">{profile.audiences.callout}</p>
       </div>
     </div>
+    <SectionPhoto src="/images/a-propos/publics.webp" pos="50% 45%" alt={lang === 'fr' ? "Une élève lit attentivement un communiqué, la main contre la tempe, à son pupitre" : "A student reads a notice carefully at her desk, her hand against her temple"} />
   </section>
 
   <!-- La fondatrice et notre ambition -->
@@ -343,6 +353,7 @@ const photos = [
         </ul>
       </div>
     </div>
+    <SectionPhoto src="/images/a-propos/ambition.webp" pos="50% 40%" alt={lang === 'fr' ? "Trois membres de HATUA Foundation en tee-shirt vert, les bras croisés, devant le mur du Lycée Tobongisa" : "Three HATUA Foundation members in green T-shirts, arms crossed, in front of the wall of Lycée Tobongisa"} />
   </section>
 
   <section class="section tone-blanc pt-0">
