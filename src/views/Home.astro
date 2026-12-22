@@ -19,6 +19,15 @@ const lang = getLang(Astro.currentLocale);
 const tr = useT(lang);
 const { site, poles, projects } = getContent(lang);
 const featured = projects[0];
+// Photo du bloc ÉCHOS de l'accueil (les pages Projets et ÉCHOS gardent la photo du projet)
+const homeEchosImage = {
+  src: '/images/echos-accueil.webp',
+  srcSmall: '/images/echos-accueil-800.webp',
+  alt:
+    lang === 'fr'
+      ? 'Des élèves en uniforme blanc et bleu, souriantes, dans une salle de classe du Lycée Tobongisa'
+      : 'Students in white and blue uniforms, smiling, in a classroom at Lycée Tobongisa',
+};
 const latest = (await getArticles(lang)).filter((a) => !articleSlug(a).startsWith('_')).slice(0, 3);
 const news = latest[0] ? { title: latest[0].data.title, href: articlePath(articleSlug(latest[0]), lang), image: latest[0].data.image } : null;
 
@@ -168,7 +177,7 @@ const T = {
         <div class="container-site">
           <SectionTitle number="03" eyebrow={T.projectEyebrow} title={T.projectTitle} id="projet-phare" />
           <div class="mt-10">
-            <ProjectCard project={featured} />
+            <ProjectCard project={featured} image={homeEchosImage} />
           </div>
         </div>
       </section>
