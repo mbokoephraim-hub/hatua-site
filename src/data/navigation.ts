@@ -19,3 +19,27 @@ export const footerNav: typeof mainNav = [
   { key: 'team', label: 'nav.team', icon: 'users', color: 'miel' },
   ...mainNav.slice(2),
 ];
+
+/**
+ * Menu du haut (ordinateur et téléphone) : « À propos » ouvre un sous-menu (Équipe, Nos pôles).
+ * Contact et S'engager n'y sont plus : Contact est dans le pied de page, S'engager dans « Nous soutenir ».
+ */
+export const headerNav: { key: RouteKey; label: UiKey; icon: string; color: string; children?: { key: RouteKey; label: UiKey }[] }[] = [
+  { key: 'home', label: 'nav.home', icon: 'home', color: 'terre' },
+  {
+    key: 'about', label: 'nav.about', icon: 'heart', color: 'hibiscus',
+    children: [
+      { key: 'team', label: 'nav.team' },
+      { key: 'poles', label: 'nav.poles' },
+    ],
+  },
+  { key: 'projects', label: 'nav.projects', icon: 'target', color: 'miel' },
+  { key: 'articles', label: 'nav.articles', icon: 'book', color: 'bleu' },
+];
+
+/** Sous-menu de « Nous soutenir ». */
+export const supportMenu: { key: RouteKey; label: UiKey }[] = [
+  { key: 'engageDonate', label: 'support.donate' },
+  { key: 'engageVolunteer', label: 'support.volunteer' },
+  { key: 'engagePartner', label: 'support.partner' },
+];

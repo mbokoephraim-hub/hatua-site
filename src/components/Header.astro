@@ -5,7 +5,7 @@
  */
 import Icon from './Icon.astro';
 import LangSwitch from './LangSwitch.astro';
-import { mainNav } from '../data/navigation';
+import { headerNav, supportMenu } from '../data/navigation';
 import { site } from '../data/site';
 import { getLang, path as routePath, type PageRef } from '../i18n';
 import { useT } from '../i18n/ui';
@@ -22,8 +22,13 @@ const isActive = (href: string, isHome: boolean) => {
   const target = href.replace(/\/$/, '') || '/';
   return isHome ? current === target : current === target || current.startsWith(`${target}/`);
 };
-const nav = mainNav.map((item) => ({ ...item, href: routePath(item.key, lang), isHome: item.key === 'home' }));
-const supportHref = routePath('engageDonate', lang);
+const nav = headerNav.map((item) => {
+  const children = (item.children ?? []).map((c) => ({ ...c, href: routePath(c.key, lang), active: isActive(routePath(c.key, lang), false) }));
+  const self = isActive(routePath(item.key, lang), item.key === 'home');
+  return { ...item, href: routePath(item.key, lang), isHome: item.key === 'home', children, active: self || children.some((c) => c.active) };
+});
+const supportHref = routePath('engage', lang);
+const supportLinks = supportMenu.map((m) => ({ ...m, href: routePath(m.key, lang) }));
 ---
 
 <header class="site-header" data-header>
@@ -36,17 +41,22 @@ const supportHref = routePath('engageDonate', lang);
     <nav aria-label={tr('nav.label')} class="sh-nav">
       <ul>
         {
-          nav.slice(1).map((item) => {
-            const active = isActive(item.href, item.isHome);
-            return (
-              <li>
-                <a href={item.href} aria-current={active ? 'page' : undefined} class={`nav-${item.color}`}>
-                  <span class="sh-ico"><Icon name={item.icon} size={16} /></span>
-                  {tr(item.label)}
-                </a>
-              </li>
-            );
-          })
+          nav.slice(1).map((item) => (
+            <li class:list={[item.children.length > 0 && 'sh-has-sub']}>
+              <a href={item.href} aria-current={item.active ? 'page' : undefined} class={`nav-${item.color}`} aria-haspopup={item.children.length > 0 ? 'true' : undefined}>
+                <span class="sh-ico"><Icon name={item.icon} size={16} /></span>
+                {tr(item.label)}
+                {item.children.length > 0 && <Icon name="chevron-down" size={14} class="sh-chev" />}
+              </a>
+              {item.children.length > 0 && (
+                <ul class="sh-sub">
+                  {item.children.map((c) => (
+                    <li><a href={c.href} aria-current={c.active ? 'page' : undefined}>{tr(c.label)}</a></li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
         }
       </ul>
     </nav>
@@ -54,7 +64,13 @@ const supportHref = routePath('engageDonate', lang);
     <div class="sh-right">
       <LangSwitch lang={lang} page={page} compact class="sm:hidden" />
       <LangSwitch lang={lang} page={page} class="hidden sm:block" />
-      <a href={supportHref} class="sh-cta"><Icon name="heart" size={16} /> {tr('cta.support')}</a>
+      <div class="sh-support">
+        <a href={supportHref} class="sh-cta" aria-haspopup="true"><Icon name="heart" size={16} /> {tr('cta.support')}</a>
+        <ul class="sh-sub sh-sub-right">
+          {supportLinks.map((l) => (<li><a href={l.href}>{tr(l.label)}</a></li>))}
+          <li class="sh-sub-all"><a href={supportHref}>{tr('support.all')}</a></li>
+        </ul>
+      </div>
       <button type="button" class="sh-burger" aria-controls="menu-mobile" aria-expanded="false" data-menu-toggle>
         <span class="sr-only" data-menu-label data-open={tr('nav.open')} data-close={tr('nav.close')}>{tr('nav.open')}</span>
         <span class="sh-lines" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -68,23 +84,28 @@ const supportHref = routePath('engageDonate', lang);
     <nav aria-label={tr('nav.label')} class="sh-sheet-inner">
       <ul class="sh-list">
         {
-          nav.map((item, i) => {
-            const active = isActive(item.href, item.isHome);
-            return (
-              <li style={`--i:${i}`}>
-                <a href={item.href} aria-current={active ? 'page' : undefined} class={`nav-${item.color}`}>
-                  <span class="sh-tile"><Icon name={item.icon} size={22} /></span>
-                  <span class="grow">{tr(item.label)}</span>
-                  <Icon name="arrow-right" size={18} class="sh-arrow" />
-                </a>
-              </li>
-            );
-          })
+          nav.map((item, i) => (
+            <li style={`--i:${i}`}>
+              <a href={item.href} aria-current={item.active ? 'page' : undefined} class={`nav-${item.color}`}>
+                <span class="sh-tile"><Icon name={item.icon} size={22} /></span>
+                <span class="grow">{tr(item.label)}</span>
+                <Icon name="arrow-right" size={18} class="sh-arrow" />
+              </a>
+              {item.children.length > 0 && (
+                <ul class="sh-mini">
+                  {item.children.map((c) => (<li><a href={c.href} aria-current={c.active ? 'page' : undefined}>{tr(c.label)}</a></li>))}
+                </ul>
+              )}
+            </li>
+          ))
         }
       </ul>
       <div class="sh-sheet-foot" style={`--i:${nav.length}`}>
         <div class="sh-lang"><span>{tr('lang.label')}</span><LangSwitch lang={lang} page={page} /></div>
         <a href={supportHref} class="sh-cta sh-cta-big"><Icon name="heart" size={18} /> {tr('cta.support')}</a>
+        <ul class="sh-mini sh-mini-foot">
+          {supportLinks.map((l) => (<li><a href={l.href}>{tr(l.label)}</a></li>))}
+        </ul>
         <a href={site.contact.whatsappHref} target="_blank" rel="noopener noreferrer" class="sh-wa"><Icon name="whatsapp" size={18} /> WhatsApp</a>
       </div>
     </nav>

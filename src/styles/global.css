@@ -784,3 +784,26 @@ html.splash-out .splash-screen { animation: sp-out .65s cubic-bezier(.7, 0, .3, 
 @media (min-width: 900px) { .news-grid { grid-template-columns: repeat(3, 1fr); } .news-grid.is-single { grid-template-columns: 1fr; max-width: 56rem; } .news-grid.is-pair { grid-template-columns: 1fr 1fr; } }
 
 @media (prefers-reduced-motion: reduce) { html.splash .splash-screen { display: none; } .welcome, .welcome * { animation: none !important; } }
+
+/* ---- Menu : sous-menus (À propos, Nous soutenir) ---- */
+.sh-nav li { position: relative; }
+.sh-chev { transition: transform .2s; opacity: .7; }
+.sh-has-sub:hover .sh-chev, .sh-has-sub:focus-within .sh-chev { transform: rotate(180deg); }
+.sh-nav .sh-sub, .sh-support .sh-sub { display: none; position: absolute; top: 100%; left: 0; z-index: 30; min-width: 15rem; margin-top: .4rem; padding: .4rem; border-radius: 1.1rem; background: #fff; box-shadow: 0 22px 44px -20px rgb(42 21 18 / .5), 0 0 0 1px rgb(92 26 22 / .08); flex-direction: column; gap: .1rem; }
+.sh-nav .sh-sub::before, .sh-support .sh-sub::before { content: ''; position: absolute; left: 0; right: 0; top: -.5rem; height: .5rem; }
+.sh-nav .sh-has-sub:hover > .sh-sub, .sh-nav .sh-has-sub:focus-within > .sh-sub, .sh-support:hover .sh-sub, .sh-support:focus-within .sh-sub { display: flex; animation: sh-in .2s ease both; }
+.sh-sub-right { left: auto !important; right: 0; }
+.sh-nav .sh-sub a, .sh-support .sh-sub a { display: block; padding: .6rem .9rem; border-radius: .8rem; font-family: var(--font-display); font-size: .92rem; font-weight: 600; color: #4a3b37; white-space: nowrap; background: none; box-shadow: none; }
+.sh-nav .sh-sub a:hover, .sh-support .sh-sub a:hover { background: #f6e9e3; color: #5c1a16; }
+.sh-nav .sh-sub a[aria-current='page'] { background: #f6e9e3; color: #5c1a16; }
+.sh-support { position: relative; display: none; }
+@media (min-width: 640px) { .sh-support { display: block; } }
+.sh-support .sub-sep, .sh-sub-all { margin-top: .2rem; padding-top: .2rem; border-top: 1px solid #f0e3d9; }
+.sh-support .sh-sub-all a { color: #2e4b3c; }
+/* Téléphone : sous-liens sous la rubrique */
+.sh-mini { display: flex; flex-wrap: wrap; gap: .4rem; padding: .1rem .8rem .5rem 4.6rem; }
+.sh-mini a { display: inline-flex !important; padding: .35rem .8rem !important; border-radius: 999px !important; background: rgb(255 255 255 / .1); font-size: .95rem !important; transform: none !important; }
+.sh-mini a:hover { background: rgb(255 255 255 / .18); }
+.sh-mini a[aria-current='page']::after { display: none; }
+.sh-mini-foot { padding: 0; justify-content: center; }
+.menu-open .welcome { display: none !important; }
