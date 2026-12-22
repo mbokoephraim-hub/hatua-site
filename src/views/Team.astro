@@ -1,0 +1,130 @@
+---
+/** Page Équipe (français et anglais). Les personnes sont dans src/data/team.ts. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import Icon from '../components/Icon.astro';
+import { getContent } from '../data';
+import { coordinator, facilitators, type Member } from '../data/team';
+import { getLang, path } from '../i18n';
+import { url } from '../utils/url';
+
+const lang = getLang(Astro.currentLocale);
+const { site, fondatrice } = getContent(lang);
+
+const T = {
+  fr: {
+    title: 'Notre équipe',
+    description: `L’équipe de ${site.name} : la fondatrice, le coordonnateur ÉCHOS et les facilitateurs qui accompagnent les élèves sur le terrain, à Kinshasa.`,
+    headerTitle: 'Les visages de HATUA',
+    headerIntro: 'Des bénévoles et des facilitateurs engagés, à Kinshasa, pour accompagner les élèves et faire de chaque pas un pas qui compte.',
+    leadEyebrow: 'Direction et coordination',
+    leadTitle: 'Celles et ceux qui portent la fondation',
+    facEyebrow: 'Facilitateurs',
+    facTitle: 'Sur le terrain, auprès des élèves',
+    facIntro: 'Les facilitateurs animent les ateliers du programme ÉCHOS dans les classes : ils écoutent, font réfléchir et accompagnent chaque élève dans son choix.',
+    founderLink: 'Découvrir son parcours',
+    join: 'Rejoindre l’équipe',
+    joinText: 'Vous voulez agir à nos côtés ? Rejoignez l’équipe comme bénévole ou facilitateur : aider un élève à choisir son chemin, c’est un pas qui compte.',
+    joinCta: 'Devenir bénévole',
+    meet: 'Voir les facilitateurs',
+    steps: ['Remplissez le formulaire en deux minutes', 'Nous vous recontactons', 'Vous êtes formé(e) puis vous animez avec l’équipe'],
+  },
+  en: {
+    title: 'Our team',
+    description: `The ${site.name} team: the founder, the ÉCHOS coordinator and the facilitators who support students in the field, in Kinshasa.`,
+    headerTitle: 'The faces of HATUA',
+    headerIntro: 'Volunteers and facilitators committed, in Kinshasa, to supporting students and making every step a step that counts.',
+    leadEyebrow: 'Leadership and coordination',
+    leadTitle: 'The people who carry the foundation',
+    facEyebrow: 'Facilitators',
+    facTitle: 'In the field, alongside students',
+    facIntro: 'Facilitators run the ÉCHOS programme workshops in classrooms: they listen, prompt reflection and support each student in her choice.',
+    founderLink: 'Discover her journey',
+    join: 'Join the team',
+    joinText: 'Want to act alongside us? Join the team as a volunteer or facilitator: helping a student choose her path is a step that counts.',
+    joinCta: 'Become a volunteer',
+    meet: 'See the facilitators',
+    steps: ['Fill in the form in two minutes', 'We get back to you', 'You are trained, then run workshops with the team'],
+  },
+}[lang];
+
+const card = (m: Member) => ({ name: m.name, role: m.role[lang], photo: m.photo, alt: m.alt[lang] });
+const people = facilitators.map(card);
+const lead = card(coordinator);
+---
+
+<BaseLayout title={T.title} description={T.description} page={{ key: 'team' }}>
+  <PageHeader eyebrow={T.title} title={T.headerTitle} intro={T.headerIntro}>
+    <div class="mt-7 flex flex-wrap gap-3">
+      <a href={path('engageVolunteer', lang)} class="btn btn-primary">{T.joinCta} <Icon name="arrow-right" size={18} /></a>
+      <a href="#facilitateurs" class="btn btn-outline">{T.meet}</a>
+    </div>
+  </PageHeader>
+
+  <section class="section tone-ivoire" aria-labelledby="direction">
+    <div class="container-site">
+      <SectionTitle number="01" eyebrow={T.leadEyebrow} title={T.leadTitle} id="direction" />
+      <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <li class="reveal">
+          <a href={path('founder', lang)} class="card card-hover group flex h-full flex-col overflow-hidden !p-0">
+            <img src={url(fondatrice.photos.portrait.src)} alt={fondatrice.photos.portrait.alt} width="560" height="700" loading="lazy" class="aspect-[4/5] w-full object-cover object-[center_18%]" />
+            <div class="p-5">
+              <h3 class="font-display text-xl font-bold text-secondary">{fondatrice.name}</h3>
+              <p class="text-sm font-semibold text-primary">{fondatrice.role}</p>
+              <span class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-secondary">{T.founderLink} <Icon name="arrow-right" size={16} class="transition-transform group-hover:translate-x-1" /></span>
+            </div>
+          </a>
+        </li>
+        <li class="reveal reveal-delay-1">
+          <div class="card flex h-full flex-col overflow-hidden !p-0">
+            <img src={url(lead.photo)} alt={lead.alt} width="560" height="700" loading="lazy" class="aspect-[4/5] w-full object-cover" />
+            <div class="p-5">
+              <h3 class="font-display text-xl font-bold text-secondary">{lead.name}</h3>
+              <p class="text-sm font-semibold text-primary">{lead.role}</p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tone-blanc" aria-labelledby="facilitateurs">
+    <div class="container-site">
+      <SectionTitle number="02" eyebrow={T.facEyebrow} title={T.facTitle} intro={T.facIntro} id="facilitateurs" />
+      <ul class="mt-10 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-5">
+        {
+          people.map((m, i) => (
+            <li class={`reveal reveal-delay-${(i % 3) + 1}`}>
+              <div class="card flex h-full flex-col overflow-hidden !p-0">
+                <img src={url(m.photo)} alt={m.alt} width="560" height="700" loading="lazy" class="aspect-[4/5] w-full object-cover" />
+                <div class="p-4">
+                  <h3 class="font-display text-lg font-bold leading-tight text-secondary">{m.name}</h3>
+                  <p class="text-sm font-semibold text-primary">{m.role}</p>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tone-terre">
+    <div class="container-site reveal text-center">
+      <h2 class="text-3xl font-bold">{T.join}</h2>
+      <p class="mx-auto mt-3 max-w-xl text-lg text-muted">{T.joinText}</p>
+      <ol class="mx-auto mt-8 grid max-w-3xl gap-4 text-left sm:grid-cols-3">
+        {T.steps.map((st, i) => (
+          <li class="card flex items-start gap-3 !p-4">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary font-display text-sm font-bold text-white">{i + 1}</span>
+            <span class="leading-snug">{st}</span>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <a href={path('engageVolunteer', lang)} class="btn btn-primary">{T.joinCta} <Icon name="arrow-right" size={18} /></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

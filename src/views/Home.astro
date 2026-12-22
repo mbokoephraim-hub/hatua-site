@@ -28,6 +28,7 @@ const T = {
     convictionTitle: 'Chaque pas compte',
     meaning: `signifie ${quote(site.nameMeaning.meaning, lang)} en ${site.nameMeaning.language}. Ce nom résume notre conviction : une trajectoire ne change pas en un seul grand mouvement. Elle se construit pas après pas, apprentissage après apprentissage, décision après décision.`,
     whoWeAre: 'Qui sommes-nous',
+    team: 'Rencontrer l’équipe et devenir bénévole',
     polesEyebrow: 'Nos pôles',
     polesTitle: 'Quatre pôles, un même fil',
     allPoles: 'Tous les pôles',
@@ -44,6 +45,7 @@ const T = {
     convictionTitle: 'Every step counts',
     meaning: `means ${quote(site.nameMeaning.meaning, lang)} in ${site.nameMeaning.language}. This name sums up our conviction: a path does not change in one big leap. It is built step by step, learning after learning, decision after decision.`,
     whoWeAre: 'Who we are',
+    team: 'Meet the team and volunteer',
     polesEyebrow: 'Focus areas',
     polesTitle: 'Four focus areas, one thread',
     allPoles: 'All focus areas',
@@ -115,6 +117,9 @@ const T = {
         </p>
         <a href={path('about', lang)} class="mt-6 inline-flex items-center gap-1.5 font-semibold text-link hover:underline">
           {T.whoWeAre} <Icon name="arrow-right" size={18} />
+        </a>
+        <a href={path('team', lang)} class="ml-6 mt-6 inline-flex items-center gap-1.5 font-semibold text-link hover:underline">
+          {T.team} <Icon name="arrow-right" size={18} />
         </a>
       </SectionTitle>
 

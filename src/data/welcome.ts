@@ -8,6 +8,7 @@ export const welcome: Record<Lang, Record<string, { title: string; text: string 
   fr: {
     home: { title: 'Bienvenue chez HATUA !', text: 'L’éducation pour le développement, à Kinshasa : découvrez nos quatre pôles. Chaque pas compte.' },
     about: { title: 'Bienvenue sur « À propos »', text: 'Notre histoire, notre mission, nos principes et la signification de notre nom : faisons connaissance.' },
+    team: { title: 'Bienvenue dans l’équipe', text: 'Découvrez les visages de HATUA : la fondatrice, le coordonnateur et les facilitateurs.' },
     poles: { title: 'Bienvenue dans nos pôles', text: 'Quatre pôles, un même fil : l’éducation. Lequel vous parle le plus ?' },
     projects: { title: 'Bienvenue dans nos projets', text: 'Voici les initiatives que nous portons sur le terrain, à commencer par ÉCHOS.' },
     project: { title: 'Bienvenue dans ce projet', text: 'Objectifs, étapes et résultats : tout savoir sur ce projet de la fondation.' },
@@ -23,6 +24,7 @@ export const welcome: Record<Lang, Record<string, { title: string; text: string 
   en: {
     home: { title: 'Welcome to HATUA!', text: 'Education for development, in Kinshasa: discover our four focus areas. Every step counts.' },
     about: { title: 'Welcome to “About”', text: 'Our story, our vision and the meaning of our name: let’s get to know each other.' },
+    team: { title: 'Welcome to the team', text: 'Meet the faces of HATUA: the founder, the coordinator and the facilitators.' },
     poles: { title: 'Welcome to our focus areas', text: 'Four focus areas, one thread: education. Which one speaks to you?' },
     projects: { title: 'Welcome to our projects', text: 'Here are the initiatives we carry out on the ground, starting with ÉCHOS.' },
     project: { title: 'Welcome to this project', text: 'Goals, steps and results: everything about this project.' },

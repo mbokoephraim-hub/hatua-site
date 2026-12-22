@@ -13,4 +13,9 @@ export const mainNav: { key: RouteKey; label: UiKey; icon: string; color: string
   { key: 'contact', label: 'nav.contact', icon: 'mail', color: 'baobab' },
 ];
 
-export const footerNav = mainNav;
+/** Pied de page : le menu principal, avec la page Équipe en plus (le menu du haut n'a plus de place). */
+export const footerNav: typeof mainNav = [
+  ...mainNav.slice(0, 2),
+  { key: 'team', label: 'nav.team', icon: 'users', color: 'miel' },
+  ...mainNav.slice(2),
+];
