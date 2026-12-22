@@ -64,9 +64,9 @@ export const site = {
 
   contact: {
     email: 'hatuafound@gmail.com',
-    phoneDisplay: '+243 97 283 9605',
-    phoneHref: 'tel:+243972839605',
-    whatsappHref: 'https://wa.me/243972839605',
+    phoneDisplay: '+243 803 177 099',
+    phoneHref: 'tel:+243803177099',
+    whatsappHref: 'https://wa.me/243803177099',
   },
 
   // Réseaux sociaux (un lien vide n'est pas affiché)
